@@ -1,0 +1,67 @@
+{
+  "model": "sonnet",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/scripts/hooks/protect-sensitive-files.ps1\""
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$CLAUDE_PROJECT_DIR/scripts/hooks/format-csharp.ps1\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "PowerShell(dotnet build *)",
+      "PowerShell(dotnet test *)",
+      "PowerShell(dotnet list *)",
+      "PowerShell(git status *)",
+      "PowerShell(git diff *)",
+      "Bash(dotnet build *)",
+      "Bash(dotnet test *)",
+      "Bash(dotnet list *)",
+      "Bash(git status *)",
+      "Bash(git diff *)"
+    ],
+    "ask": [
+      "PowerShell(git push *)",
+      "Bash(git push *)",
+      "PowerShell(dotnet ef database update *)",
+      "Bash(dotnet ef database update *)",
+      "Edit(**/ordermanager.db)",
+      "PowerShell(*delete*)",
+      "PowerShell(*Delete*)",
+      "PowerShell(*DELETE*)",
+      "PowerShell(*drop*)",
+      "PowerShell(*Drop*)",
+      "PowerShell(*DROP*)",
+      "Bash(*delete*)",
+      "Bash(*Delete*)",
+      "Bash(*DELETE*)",
+      "Bash(*drop*)",
+      "Bash(*Drop*)",
+      "Bash(*DROP*)"
+    ],
+    "deny": [
+      "Read(**/appsettings*.json)",
+      "Edit(**/appsettings*.json)",
+      "Read(**/secrets.json)",
+      "Edit(**/secrets.json)"
+    ]
+  }
+}
