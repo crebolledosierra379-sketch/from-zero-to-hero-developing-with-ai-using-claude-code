@@ -416,3 +416,17 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# OrderManager SQLite database, recreated on first run
+*.db
+*.db-shm
+*.db-wal
+
+# Claude Code personal settings and generated worktrees
+**/.claude/settings.local.json
+**/.claude/worktrees/
+**/.claude/agent-memory/
+CLAUDE.local.md
+
+# TaskTrackerCLI data file
+tasks.json
