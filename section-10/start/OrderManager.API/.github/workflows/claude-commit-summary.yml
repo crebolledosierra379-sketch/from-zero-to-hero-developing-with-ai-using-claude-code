@@ -1,0 +1,53 @@
+name: Claude Commit Summary
+
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Anything `git log --since` accepts
+        type: string
+        required: false
+        default: 30 days ago
+
+permissions:
+  contents: read
+
+jobs:
+  summarize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install Claude Code
+        run: |
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Verify Claude Code installation
+        run: claude --version
+
+      - name: Summarize commits
+        env:
+          SINCE: ${{ inputs.since }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: pwsh -File scripts/summarize-commits.ps1 -Since "$SINCE" > commit-summary.md
+
+      - name: Verify summary is not empty
+        run: |
+          if [ ! -s commit-summary.md ]; then
+            echo "::error::commit-summary.md is missing or empty"
+            exit 1
+          fi
+
+      - name: Upload summary
+        uses: actions/upload-artifact@v7
+        with:
+          name: claude-commit-summary
+          path: commit-summary.md
+          if-no-files-found: error

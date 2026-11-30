@@ -1,0 +1,9 @@
+{
+  "name": "orderapi-dev",
+  "displayName": "OrderManager API Development",
+  "version": "1.0.0",
+  "description": "Skills, a test-writer agent, and a concise output style for developing the OrderManager API.",
+  "skills": "./skills",
+  "agents": "./agents/test-writer.md",
+  "outputStyles": "./output-styles"
+}
