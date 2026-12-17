@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Code Permission Modes</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: #1e1e2e; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Segoe UI", Arial, sans-serif; }
+  svg { width: 100vw; height: 100vh; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1280 1080" role="img" aria-label="Claude Code permission modes">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="72" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Claude Code Permission Modes</text>
+  <text x="640" y="116" text-anchor="middle" fill="#a0a0b8" font-size="26">Shift + Tab cycles the modes enabled for the current account</text>
+
+  <g class="step" data-step="1">
+    <rect x="40" y="160" width="270" height="650" rx="18" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2"/>
+    <text x="175" y="215" text-anchor="middle" fill="#98c379" font-size="32" font-weight="700">Manual</text>
+    <text x="175" y="255" text-anchor="middle" fill="#a0a0b8" font-size="26">config: default</text>
+    <text x="70" y="325" fill="#e0e0e0" font-size="26">Reads</text>
+    <text x="70" y="363" fill="#98c379" font-size="27" font-weight="700">Allowed</text>
+    <text x="70" y="430" fill="#e0e0e0" font-size="26">File edits</text>
+    <text x="70" y="468" fill="#e5c07b" font-size="27" font-weight="700">Ask</text>
+    <text x="70" y="535" fill="#e0e0e0" font-size="26">Commands</text>
+    <text x="70" y="573" fill="#e5c07b" font-size="27" font-weight="700">Ask</text>
+    <text x="175" y="690" text-anchor="middle" fill="#a0a0b8" font-size="26">Best for learning</text>
+    <text x="175" y="730" text-anchor="middle" fill="#a0a0b8" font-size="26">and sensitive work</text>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="350" y="160" width="270" height="650" rx="18" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2"/>
+    <text x="485" y="215" text-anchor="middle" fill="#e5c07b" font-size="32" font-weight="700">Accept edits</text>
+    <text x="485" y="255" text-anchor="middle" fill="#a0a0b8" font-size="26">config: acceptEdits</text>
+    <text x="380" y="325" fill="#e0e0e0" font-size="26">Reads</text>
+    <text x="380" y="363" fill="#98c379" font-size="27" font-weight="700">Allowed</text>
+    <text x="380" y="430" fill="#e0e0e0" font-size="26">File edits</text>
+    <text x="380" y="468" fill="#98c379" font-size="27" font-weight="700">Allowed</text>
+    <text x="380" y="535" fill="#e0e0e0" font-size="26">Other commands</text>
+    <text x="380" y="573" fill="#e5c07b" font-size="27" font-weight="700">Ask</text>
+    <text x="485" y="690" text-anchor="middle" fill="#a0a0b8" font-size="26">Review the complete</text>
+    <text x="485" y="730" text-anchor="middle" fill="#a0a0b8" font-size="26">diff afterward</text>
+  </g>
+
+  <g class="step" data-step="3">
+    <rect x="660" y="160" width="270" height="650" rx="18" fill="#c678dd" fill-opacity="0.08" stroke="#c678dd" stroke-width="2"/>
+    <text x="795" y="215" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">Plan</text>
+    <text x="795" y="255" text-anchor="middle" fill="#a0a0b8" font-size="26">config: plan</text>
+    <text x="690" y="325" fill="#e0e0e0" font-size="26">Research</text>
+    <text x="690" y="363" fill="#98c379" font-size="27" font-weight="700">Allowed</text>
+    <text x="690" y="430" fill="#e0e0e0" font-size="26">Source edits</text>
+    <text x="690" y="468" fill="#e06c75" font-size="27" font-weight="700">Blocked</text>
+    <text x="690" y="535" fill="#e0e0e0" font-size="26">Output</text>
+    <text x="690" y="573" fill="#c678dd" font-size="27" font-weight="700">A plan</text>
+    <text x="795" y="690" text-anchor="middle" fill="#a0a0b8" font-size="26">Explore before</text>
+    <text x="795" y="730" text-anchor="middle" fill="#a0a0b8" font-size="26">implementation</text>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="970" y="160" width="270" height="650" rx="18" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="1105" y="215" text-anchor="middle" fill="#4fc1ff" font-size="32" font-weight="700">Auto</text>
+    <text x="1105" y="255" text-anchor="middle" fill="#a0a0b8" font-size="26">when available</text>
+    <text x="1000" y="325" fill="#e0e0e0" font-size="26">Actions</text>
+    <text x="1000" y="363" fill="#4fc1ff" font-size="27" font-weight="700">Classified</text>
+    <text x="1000" y="430" fill="#e0e0e0" font-size="26">Ask rules</text>
+    <text x="1000" y="468" fill="#e5c07b" font-size="27" font-weight="700">Still ask</text>
+    <text x="1000" y="535" fill="#e0e0e0" font-size="26">Deny rules</text>
+    <text x="1000" y="573" fill="#e06c75" font-size="27" font-weight="700">Still block</text>
+    <text x="1105" y="690" text-anchor="middle" fill="#a0a0b8" font-size="26">Fewer prompts</text>
+    <text x="1105" y="730" text-anchor="middle" fill="#a0a0b8" font-size="26">Verify the result</text>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="40" y="850" width="1200" height="170" rx="16" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2"/>
+    <text x="640" y="902" text-anchor="middle" fill="#e06c75" font-size="29" font-weight="700">Bypass permissions is for isolated containers and virtual machines</text>
+    <text x="640" y="952" text-anchor="middle" fill="#e0e0e0" font-size="26">It skips ordinary prompts and the Auto classifier.</text>
+    <text x="640" y="990" text-anchor="middle" fill="#e0e0e0" font-size="26">Explicit ask and deny rules can still apply.</text>
+  </g>
+</svg>
+<script>
+  const steps = [...document.querySelectorAll('.step')];
+  const totalSteps = 5;
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+  function render() { steps.forEach((step, index) => step.classList.toggle('visible', index < current)); }
+  function advance() { current = Math.min(current + 1, totalSteps); render(); }
+  function back() { current = Math.max(current - 1, 0); render(); }
+  document.addEventListener('click', advance);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'Backspace') back();
+    else advance();
+  });
+  render();
+</script>
+</body>
+</html>

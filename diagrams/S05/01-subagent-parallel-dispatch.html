@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<title>Subagent Parallel Dispatch</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#4fc1ff"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#98c379"/>
+    </marker>
+    <marker id="arrow-muted" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#6e7a8a"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="72" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Subagent Parallel Dispatch</text>
+  <text x="640" y="118" text-anchor="middle" fill="#6e7a8a" font-size="26">one coordinating agent, three independent investigations, one synthesized answer</text>
+
+  <g class="step" data-step="1">
+    <rect x="390" y="150" width="500" height="176" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2.2"/>
+    <path d="M406,150 h468 a16,16 0 0 1 16,16 v56 h-500 v-56 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+    <text x="640" y="204" text-anchor="middle" fill="#4fc1ff" font-size="32" font-weight="700">Main Agent</text>
+    <text x="640" y="260" text-anchor="middle" fill="#a0a0b8" font-size="26">delegates work and</text>
+    <text x="640" y="296" text-anchor="middle" fill="#a0a0b8" font-size="26">keeps the big picture</text>
+  </g>
+
+  <g class="step" data-step="2">
+    <line x1="640" y1="344" x2="227" y2="432" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <line x1="640" y1="344" x2="640" y2="432" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <line x1="640" y1="344" x2="1053" y2="432" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="40" y="450" width="373" height="144" rx="16" fill="#98c379" fill-opacity="0.07" stroke="#98c379" stroke-width="2.2"/>
+    <path d="M56,450 h341 a16,16 0 0 1 16,16 v52 h-373 v-52 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+    <text x="226.5" y="502" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">Subagent A</text>
+    <text x="226.5" y="558" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Data model</text>
+
+    <rect x="453" y="450" width="374" height="144" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2.2"/>
+    <path d="M469,450 h342 a16,16 0 0 1 16,16 v52 h-374 v-52 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.14"/>
+    <text x="640" y="502" text-anchor="middle" fill="#c678dd" font-size="30" font-weight="700">Subagent B</text>
+    <text x="640" y="558" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Repository methods</text>
+
+    <rect x="867" y="450" width="373" height="144" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2.2"/>
+    <path d="M883,450 h341 a16,16 0 0 1 16,16 v52 h-373 v-52 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.14"/>
+    <text x="1053.5" y="502" text-anchor="middle" fill="#e5c07b" font-size="30" font-weight="700">Subagent C</text>
+    <text x="1053.5" y="558" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Exception inventory</text>
+  </g>
+
+  <g class="step" data-step="3">
+    <g transform="translate(96.5,634)">
+      <rect x="0" y="0" width="260" height="110" rx="16" fill="#1e1e2e" stroke="#6e7a8a" stroke-width="2"/>
+      <text x="130" y="44" text-anchor="middle" fill="#a0a0b8" font-size="26">isolated context</text>
+      <text x="130" y="80" text-anchor="middle" fill="#e0e0e0" font-size="26">reads files</text>
+    </g>
+
+    <g transform="translate(510,634)">
+      <rect x="0" y="0" width="260" height="110" rx="16" fill="#1e1e2e" stroke="#6e7a8a" stroke-width="2"/>
+      <text x="130" y="44" text-anchor="middle" fill="#a0a0b8" font-size="26">isolated context</text>
+      <text x="130" y="80" text-anchor="middle" fill="#e0e0e0" font-size="26">reads files</text>
+    </g>
+
+    <g transform="translate(923.5,634)">
+      <rect x="0" y="0" width="260" height="110" rx="16" fill="#1e1e2e" stroke="#6e7a8a" stroke-width="2"/>
+      <text x="130" y="44" text-anchor="middle" fill="#a0a0b8" font-size="26">isolated context</text>
+      <text x="130" y="80" text-anchor="middle" fill="#e0e0e0" font-size="26">reads files</text>
+    </g>
+  </g>
+
+  <g class="step" data-step="4">
+    <line x1="226.5" y1="764" x2="513" y2="884" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <line x1="640" y1="764" x2="640" y2="884" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+    <line x1="1053.5" y1="764" x2="767" y2="884" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrow-blue)"/>
+
+    <rect x="390" y="902" width="500" height="138" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2.2"/>
+    <path d="M406,902 h468 a16,16 0 0 1 16,16 v52 h-500 v-52 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+    <text x="640" y="954" text-anchor="middle" fill="#4fc1ff" font-size="32" font-weight="700">Synthesis / Final Answer</text>
+    <text x="640" y="1006" text-anchor="middle" fill="#a0a0b8" font-size="26">combines three focused findings</text>
+  </g>
+</svg>
+<script>
+  const totalSteps = 4;
+  const steps = [...document.querySelectorAll('.step')];
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+  function render() { steps.forEach((step, index) => step.classList.toggle('visible', index < current)); }
+  function advance() { current = Math.min(current + 1, totalSteps); render(); }
+  function goBack() { current = Math.max(current - 1, 0); render(); }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { goBack(); }
+    else { advance(); }
+  });
+  document.addEventListener('click', advance);
+  render();
+</script>
+</body></html>

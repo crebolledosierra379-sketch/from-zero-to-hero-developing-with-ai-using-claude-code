@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="72" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Output styles</text>
+  <text x="640" y="116" text-anchor="middle" fill="#6e7a8a" font-size="26">Choose in /config or switch with /output-style</text>
+
+  <!-- Proactive -->
+  <g>
+    <rect x="40" y="184" width="208" height="698" rx="16" fill="#4fc1ff" fill-opacity="0.06" stroke="#4fc1ff" stroke-width="2"/>
+    <path d="M56,184 h176 a16,16 0 0 1 16,16 v74 h-208 v-74 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+    <text x="144" y="239" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">Proactive</text>
+    <text x="144" y="321" text-anchor="middle" fill="#a0a0b8" font-size="26">acts first</text>
+    <text x="144" y="359" text-anchor="middle" fill="#a0a0b8" font-size="26">fewer pauses</text>
+    <rect x="64" y="400" width="160" height="250" rx="14" fill="#4fc1ff" fill-opacity="0.10" stroke="#4fc1ff" stroke-width="1.5"/>
+    <rect x="88" y="424" width="112" height="16" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <path d="M96,483 h70 v-20 l34,32 -34,32 v-20 h-70 z" fill="#4fc1ff" fill-opacity="0.8"/>
+    <circle cx="144" cy="589" r="30" fill="none" stroke="#4fc1ff" stroke-width="7"/>
+    <path d="M128,589 l11,11 23,-25" fill="none" stroke="#4fc1ff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="144" y="812" text-anchor="middle" fill="#e0e0e0" font-size="26">autonomous</text>
+    <text x="144" y="850" text-anchor="middle" fill="#e0e0e0" font-size="26">work</text>
+  </g>
+
+  <!-- Default -->
+  <g>
+    <rect x="288" y="184" width="208" height="698" rx="16" fill="#98c379" fill-opacity="0.06" stroke="#98c379" stroke-width="2"/>
+    <path d="M304,184 h176 a16,16 0 0 1 16,16 v74 h-208 v-74 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+    <text x="392" y="239" text-anchor="middle" fill="#98c379" font-size="28" font-weight="700">Default</text>
+    <text x="392" y="321" text-anchor="middle" fill="#a0a0b8" font-size="26">balanced</text>
+    <text x="392" y="359" text-anchor="middle" fill="#a0a0b8" font-size="26">coding help</text>
+    <rect x="312" y="400" width="160" height="250" rx="14" fill="#98c379" fill-opacity="0.10" stroke="#98c379" stroke-width="1.5"/>
+    <rect x="336" y="424" width="112" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="336" y="452" width="90" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="336" y="502" width="112" height="14" rx="4" fill="#98c379" fill-opacity="0.75"/>
+    <rect x="336" y="530" width="96" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="336" y="580" width="112" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="336" y="608" width="78" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <text x="392" y="812" text-anchor="middle" fill="#e0e0e0" font-size="26">general</text>
+    <text x="392" y="850" text-anchor="middle" fill="#e0e0e0" font-size="26">use</text>
+  </g>
+
+  <!-- Concise -->
+  <g>
+    <rect x="536" y="184" width="208" height="698" rx="16" fill="#e06c75" fill-opacity="0.06" stroke="#e06c75" stroke-width="2"/>
+    <path d="M552,184 h176 a16,16 0 0 1 16,16 v74 h-208 v-74 a16,16 0 0 1 16,-16 z" fill="#e06c75" fill-opacity="0.14"/>
+    <text x="640" y="239" text-anchor="middle" fill="#e06c75" font-size="28" font-weight="700">Concise</text>
+    <text x="640" y="321" text-anchor="middle" fill="#a0a0b8" font-size="26">short, direct</text>
+    <text x="640" y="359" text-anchor="middle" fill="#a0a0b8" font-size="26">responses</text>
+    <rect x="560" y="400" width="160" height="250" rx="14" fill="#e06c75" fill-opacity="0.10" stroke="#e06c75" stroke-width="1.5"/>
+    <rect x="584" y="424" width="112" height="16" rx="4" fill="#e06c75" fill-opacity="0.75"/>
+    <rect x="584" y="474" width="84" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="584" y="502" width="64" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <text x="640" y="812" text-anchor="middle" fill="#e0e0e0" font-size="26">fast</text>
+    <text x="640" y="850" text-anchor="middle" fill="#e0e0e0" font-size="26">scanning</text>
+  </g>
+
+  <!-- Explanatory -->
+  <g>
+    <rect x="784" y="184" width="208" height="698" rx="16" fill="#e5c07b" fill-opacity="0.06" stroke="#e5c07b" stroke-width="2"/>
+    <path d="M800,184 h176 a16,16 0 0 1 16,16 v74 h-208 v-74 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.14"/>
+    <text x="888" y="239" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Explanatory</text>
+    <text x="888" y="321" text-anchor="middle" fill="#a0a0b8" font-size="26">more context</text>
+    <text x="888" y="359" text-anchor="middle" fill="#a0a0b8" font-size="26">reasoning</text>
+    <rect x="808" y="400" width="160" height="250" rx="14" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="1.5"/>
+    <rect x="832" y="424" width="112" height="14" rx="4" fill="#e5c07b" fill-opacity="0.75"/>
+    <rect x="832" y="452" width="112" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="832" y="480" width="92" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="832" y="530" width="112" height="14" rx="4" fill="#e5c07b" fill-opacity="0.75"/>
+    <rect x="832" y="558" width="112" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="832" y="586" width="100" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="832" y="614" width="76" height="12" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <text x="888" y="812" text-anchor="middle" fill="#e0e0e0" font-size="26">learning</text>
+    <text x="888" y="850" text-anchor="middle" fill="#e0e0e0" font-size="26">onboarding</text>
+  </g>
+
+  <!-- Learning -->
+  <g>
+    <rect x="1032" y="184" width="208" height="698" rx="16" fill="#c678dd" fill-opacity="0.06" stroke="#c678dd" stroke-width="2"/>
+    <path d="M1048,184 h176 a16,16 0 0 1 16,16 v74 h-208 v-74 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.14"/>
+    <text x="1136" y="239" text-anchor="middle" fill="#c678dd" font-size="28" font-weight="700">Learning</text>
+    <text x="1136" y="321" text-anchor="middle" fill="#a0a0b8" font-size="26">asks you</text>
+    <text x="1136" y="359" text-anchor="middle" fill="#a0a0b8" font-size="26">to contribute</text>
+    <rect x="1056" y="400" width="160" height="250" rx="14" fill="#c678dd" fill-opacity="0.10" stroke="#c678dd" stroke-width="1.5"/>
+    <rect x="1080" y="424" width="88" height="16" rx="4" fill="#c678dd" fill-opacity="0.8"/>
+    <rect x="1080" y="454" width="112" height="12" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="1080" y="478" width="90" height="12" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <rect x="1080" y="528" width="112" height="44" rx="8" fill="none" stroke="#c678dd" stroke-width="3" stroke-dasharray="8 7"/>
+    <path d="M1100,550 l10,10 22,-24" fill="none" stroke="#c678dd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1080" y="602" width="96" height="14" rx="4" fill="#a0a0b8" fill-opacity="0.5"/>
+    <text x="1136" y="812" text-anchor="middle" fill="#e0e0e0" font-size="26">guided</text>
+    <text x="1136" y="850" text-anchor="middle" fill="#e0e0e0" font-size="26">practice</text>
+  </g>
+
+  <text x="640" y="960" text-anchor="middle" fill="#a0a0b8" font-size="28" font-weight="600">Custom styles live in .claude/output-styles</text>
+  <text x="640" y="1002" text-anchor="middle" fill="#a0a0b8" font-size="28">Keep coding instructions when needed</text>
+</svg>

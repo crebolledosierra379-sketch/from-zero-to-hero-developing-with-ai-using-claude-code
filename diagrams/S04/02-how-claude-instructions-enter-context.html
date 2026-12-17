@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How Claude Instructions Enter Context</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif" role="img" aria-label="How Claude instructions enter context">
+
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4fc1ff"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e5c07b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="54" text-anchor="middle" fill="#e0e0e0" font-size="40" font-weight="700">How Claude Instructions Enter Context</text>
+  <text x="640" y="90" text-anchor="middle" fill="#6e7a8a" font-size="26">Filesystem scope decides if. Load timing decides when.</text>
+
+  <!-- STEP 1: scope legend, 2x2 grid -->
+  <g class="step" data-step="1">
+    <rect x="60" y="140" width="560" height="150" rx="16" fill="#e06c75" fill-opacity="0.07" stroke="#e06c75" stroke-width="2"/>
+    <text x="84" y="180" fill="#e06c75" font-size="30" font-weight="700">Managed</text>
+    <text x="84" y="214" fill="#e0e0e0" font-size="26">Deployed by your organization</text>
+    <text x="84" y="248" fill="#a0a0b8" font-size="26">Policy tool, registry, or JSON</text>
+
+    <rect x="660" y="140" width="560" height="150" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2"/>
+    <text x="684" y="180" fill="#c678dd" font-size="30" font-weight="700">User</text>
+    <text x="684" y="214" fill="#e0e0e0" font-size="26">~/.claude/CLAUDE.md</text>
+    <text x="684" y="248" fill="#a0a0b8" font-size="26">Personal, across all projects</text>
+
+    <rect x="60" y="310" width="560" height="150" rx="16" fill="#98c379" fill-opacity="0.07" stroke="#98c379" stroke-width="2"/>
+    <text x="84" y="350" fill="#98c379" font-size="30" font-weight="700">Project</text>
+    <text x="84" y="384" fill="#e0e0e0" font-size="26">CLAUDE.md or .claude/CLAUDE.md</text>
+    <text x="84" y="418" fill="#a0a0b8" font-size="26">Shared with the team</text>
+
+    <rect x="660" y="310" width="560" height="150" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2"/>
+    <text x="684" y="350" fill="#e5c07b" font-size="30" font-weight="700">Local</text>
+    <text x="684" y="384" fill="#e0e0e0" font-size="26">CLAUDE.local.md</text>
+    <text x="684" y="418" fill="#a0a0b8" font-size="26">Personal, usually gitignored</text>
+  </g>
+
+  <!-- permanent current-context panel -->
+  <rect x="720" y="500" width="500" height="510" rx="18" fill="#4fc1ff" fill-opacity="0.05" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="970" y="546" text-anchor="middle" fill="#4fc1ff" font-size="30" font-weight="700">Current context</text>
+  <text x="970" y="580" text-anchor="middle" fill="#a0a0b8" font-size="26">this conversation's window</text>
+
+  <!-- STEP 2: working directory + ancestors load at session start -->
+  <g class="step" data-step="2">
+    <rect x="60" y="500" width="620" height="100" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2.5"/>
+    <text x="84" y="540" fill="#4fc1ff" font-size="28" font-weight="700">Working directory and ancestors</text>
+    <text x="84" y="576" fill="#e0e0e0" font-size="26">Instruction files here load now</text>
+
+    <line x1="690" y1="550" x2="738" y2="638" stroke="#4fc1ff" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <rect x="744" y="608" width="452" height="60" rx="12" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="764" y="646" fill="#e0e0e0" font-size="26">CLAUDE.md loaded now</text>
+  </g>
+
+  <!-- STEP 3: nested CLAUDE.md loads only when Claude reads that subtree -->
+  <g class="step" data-step="3">
+    <rect x="60" y="620" width="620" height="90" rx="14" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2.5" stroke-dasharray="8 6"/>
+    <text x="84" y="656" fill="#e5c07b" font-size="28" font-weight="700">Nested CLAUDE.md below</text>
+    <text x="84" y="690" fill="#e0e0e0" font-size="26">Loads only when Claude reads there</text>
+
+    <line x1="690" y1="665" x2="738" y2="718" stroke="#e5c07b" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrowGold)"/>
+    <rect x="744" y="688" width="452" height="60" rx="12" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="764" y="726" fill="#e0e0e0" font-size="26">Nested CLAUDE.md, on read</text>
+  </g>
+
+  <!-- STEP 4: rules with vs without path filters -->
+  <g class="step" data-step="4">
+    <rect x="60" y="730" width="620" height="150" rx="14" fill="#2b3042" stroke="#3a4060" stroke-width="1.5"/>
+    <text x="84" y="770" fill="#e0e0e0" font-size="28" font-weight="700">Rules</text>
+
+    <rect x="76" y="788" width="6" height="34" fill="#4fc1ff"/>
+    <text x="96" y="813" fill="#4fc1ff" font-size="26">Unscoped: loads every session</text>
+    <line x1="84" y1="830" x2="676" y2="830" stroke="#3a4060" stroke-width="1.5"/>
+    <rect x="76" y="846" width="6" height="34" fill="#e5c07b"/>
+    <text x="96" y="871" fill="#e5c07b" font-size="26">Path-scoped: loads when matched</text>
+
+    <line x1="690" y1="806" x2="738" y2="795" stroke="#4fc1ff" stroke-width="2.5" marker-end="url(#arrowBlue)"/>
+    <rect x="744" y="768" width="452" height="54" rx="12" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="764" y="802" fill="#e0e0e0" font-size="26">Unscoped rule loaded</text>
+
+    <line x1="690" y1="860" x2="738" y2="861" stroke="#e5c07b" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrowGold)"/>
+    <rect x="744" y="834" width="452" height="54" rx="12" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2" stroke-dasharray="8 6"/>
+    <text x="764" y="868" fill="#e0e0e0" font-size="26">Path rule: on match</text>
+  </g>
+
+  <!-- STEP 5: /memory browser and /context confirmation -->
+  <g class="step" data-step="5">
+    <rect x="60" y="910" width="620" height="100" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="84" y="948" fill="#4fc1ff" font-size="28" font-weight="700">/memory</text>
+    <text x="84" y="984" fill="#e0e0e0" font-size="26">Locations, memory files, toggle</text>
+
+    <rect x="744" y="908" width="452" height="54" rx="12" fill="#4fc1ff" fill-opacity="0.14" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="764" y="942" fill="#4fc1ff" font-size="26" font-weight="700">/context confirms this</text>
+  </g>
+
+</svg>
+<script>
+  const steps = [...document.querySelectorAll('.step')];
+  const totalSteps = 5;
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+  function render() { steps.forEach((step, index) => step.classList.toggle('visible', index < current)); }
+  function advance() { current = Math.min(current + 1, totalSteps); render(); }
+  function back() { current = Math.max(current - 1, 0); render(); }
+  document.addEventListener('click', advance);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft' || event.key === 'Backspace') back();
+    else advance();
+  });
+  render();
+</script>
+</body>
+</html>

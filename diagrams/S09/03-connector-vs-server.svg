@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="70" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Claude.ai connector vs project MCP server</text>
+  <text x="640" y="116" text-anchor="middle" fill="#6e7a8a" font-size="26">same protocol, different operating model</text>
+
+  <!-- Connector card -->
+  <rect x="60" y="180" width="560" height="680" rx="18" fill="#4fc1ff" fill-opacity="0.06" stroke="#4fc1ff" stroke-width="2.5"/>
+  <path d="M78,180 h524 a18,18 0 0 1 18,18 v92 h-560 v-92 a18,18 0 0 1 18,-18 z" fill="#4fc1ff" fill-opacity="0.14"/>
+  <text x="340" y="230" text-anchor="middle" fill="#4fc1ff" font-size="32" font-weight="700">Connector</text>
+  <text x="340" y="266" text-anchor="middle" fill="#a0a0b8" font-size="26">configure and authenticate in Claude.ai</text>
+
+  <text x="100" y="348" fill="#e0e0e0" font-size="28" font-weight="600">Use when</text>
+  <text x="100" y="394" fill="#a0a0b8" font-size="26">- subscription login is active</text>
+  <text x="100" y="436" fill="#a0a0b8" font-size="26">- organization manages the service</text>
+  <text x="100" y="478" fill="#a0a0b8" font-size="26">- you want lower setup effort</text>
+
+  <text x="100" y="544" fill="#e0e0e0" font-size="28" font-weight="600">You get</text>
+  <text x="100" y="590" fill="#98c379" font-size="26">+ automatic CLI availability</text>
+  <text x="100" y="632" fill="#98c379" font-size="26">+ centralized authentication</text>
+  <text x="100" y="674" fill="#98c379" font-size="26">+ organization tool controls</text>
+
+  <text x="100" y="740" fill="#e0e0e0" font-size="28" font-weight="600">You give up</text>
+  <text x="100" y="786" fill="#e06c75" font-size="26">- unavailable with API-key auth</text>
+  <text x="100" y="818" fill="#e06c75" font-size="26">- no project-owned definition</text>
+
+  <!-- Server card -->
+  <rect x="660" y="180" width="560" height="680" rx="18" fill="#c678dd" fill-opacity="0.06" stroke="#c678dd" stroke-width="2.5"/>
+  <path d="M678,180 h524 a18,18 0 0 1 18,18 v92 h-560 v-92 a18,18 0 0 1 18,-18 z" fill="#c678dd" fill-opacity="0.14"/>
+  <text x="940" y="230" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">Project MCP server</text>
+  <text x="940" y="266" text-anchor="middle" fill="#a0a0b8" font-size="26">configured in .mcp.json</text>
+
+  <text x="700" y="348" fill="#e0e0e0" font-size="28" font-weight="600">Use when</text>
+  <text x="700" y="394" fill="#a0a0b8" font-size="26">- repository needs the server</text>
+  <text x="700" y="436" fill="#a0a0b8" font-size="26">- custom or internal API</text>
+  <text x="700" y="478" fill="#a0a0b8" font-size="26">- explicit scope is required</text>
+
+  <text x="700" y="544" fill="#e0e0e0" font-size="28" font-weight="600">You get</text>
+  <text x="700" y="590" fill="#98c379" font-size="26">+ reviewable project config</text>
+  <text x="700" y="632" fill="#98c379" font-size="26">+ local or remote transport</text>
+  <text x="700" y="674" fill="#98c379" font-size="26">+ environment-based secrets</text>
+
+  <text x="700" y="740" fill="#e0e0e0" font-size="28" font-weight="600">You give up</text>
+  <text x="700" y="786" fill="#e06c75" font-size="26">- team maintains setup</text>
+  <text x="700" y="818" fill="#e06c75" font-size="26">- team owns credentials</text>
+
+  <!-- Footer band -->
+  <rect x="60" y="900" width="1160" height="100" rx="14" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="2"/>
+  <text x="640" y="945" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Same MCP protocol underneath</text>
+  <text x="640" y="982" text-anchor="middle" fill="#a0a0b8" font-size="26">Choose based on identity, scope, and ownership</text>
+</svg>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="70" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Claude Code in CI/CD</text>
+  <text x="640" y="116" text-anchor="middle" fill="#6e7a8a" font-size="26">choose the runner that matches the job</text>
+
+  <!-- Action card -->
+  <rect x="60" y="180" width="560" height="670" rx="18" fill="#4fc1ff" fill-opacity="0.06" stroke="#4fc1ff" stroke-width="2.5"/>
+  <path d="M78,180 h524 a18,18 0 0 1 18,18 v92 h-560 v-92 a18,18 0 0 1 18,-18 z" fill="#4fc1ff" fill-opacity="0.14"/>
+  <text x="340" y="230" text-anchor="middle" fill="#4fc1ff" font-size="32" font-weight="700">claude-code-action</text>
+  <text x="340" y="266" text-anchor="middle" fill="#a0a0b8" font-size="26">GitHub event integration</text>
+
+  <text x="100" y="348" fill="#e0e0e0" font-size="28" font-weight="600">Best for</text>
+  <text x="100" y="394" fill="#a0a0b8" font-size="26">- PR reviews</text>
+  <text x="100" y="436" fill="#a0a0b8" font-size="26">- exploratory tasks</text>
+  <text x="100" y="478" fill="#a0a0b8" font-size="26">- Claude posts results</text>
+
+  <text x="100" y="544" fill="#e0e0e0" font-size="28" font-weight="600">Behavior</text>
+  <text x="100" y="590" fill="#98c379" font-size="26">+ reads repo, runs tools</text>
+  <text x="100" y="632" fill="#98c379" font-size="26">+ multi-step reasoning</text>
+  <text x="100" y="674" fill="#98c379" font-size="26">+ comments back to PR</text>
+
+  <text x="100" y="740" fill="#e0e0e0" font-size="28" font-weight="600">Tradeoffs</text>
+  <text x="100" y="786" fill="#e06c75" font-size="26">- event-driven behavior</text>
+  <text x="100" y="818" fill="#e06c75" font-size="26">- review GitHub permissions</text>
+
+  <!-- claude -p card -->
+  <rect x="660" y="180" width="560" height="670" rx="18" fill="#c678dd" fill-opacity="0.06" stroke="#c678dd" stroke-width="2.5"/>
+  <path d="M678,180 h524 a18,18 0 0 1 18,18 v92 h-560 v-92 a18,18 0 0 1 18,-18 z" fill="#c678dd" fill-opacity="0.14"/>
+  <text x="940" y="230" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">claude -p (headless)</text>
+  <text x="940" y="266" text-anchor="middle" fill="#a0a0b8" font-size="26">shell-oriented automation</text>
+
+  <text x="700" y="348" fill="#e0e0e0" font-size="28" font-weight="600">Best for</text>
+  <text x="700" y="394" fill="#a0a0b8" font-size="26">- release notes</text>
+  <text x="700" y="436" fill="#a0a0b8" font-size="26">- weekly digests</text>
+  <text x="700" y="478" fill="#a0a0b8" font-size="26">- pre-commit checks</text>
+
+  <text x="700" y="544" fill="#e0e0e0" font-size="28" font-weight="600">Behavior</text>
+  <text x="700" y="590" fill="#98c379" font-size="26">+ pipe in, stdout out</text>
+  <text x="700" y="632" fill="#98c379" font-size="26">+ feeds next workflow step</text>
+  <text x="700" y="674" fill="#98c379" font-size="26">+ JSON output mode</text>
+
+  <text x="700" y="740" fill="#e0e0e0" font-size="28" font-weight="600">Tradeoffs</text>
+  <text x="700" y="786" fill="#e06c75" font-size="26">- you wire glue yourself</text>
+  <text x="700" y="818" fill="#e06c75" font-size="26">- you own result handling</text>
+
+  <!-- Three rules footer -->
+  <rect x="60" y="900" width="1160" height="120" rx="14" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="2"/>
+  <text x="640" y="942" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Bound every unattended run</text>
+  <text x="640" y="982" text-anchor="middle" fill="#a0a0b8" font-size="26">least privilege   |   timeout and turn cap   |   budget cap</text>
+</svg>

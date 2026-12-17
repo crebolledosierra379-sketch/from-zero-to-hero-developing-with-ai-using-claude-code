@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<title>Hook lifecycle</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+
+  <defs>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a0a0b8"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Hook lifecycle</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">guardrails (block) + glue (side effects)</text>
+
+  <!-- Always-visible timeline axis (split around the Tool call pill) -->
+  <line x1="100" y1="540" x2="540" y2="540" stroke="#6e7a8a" stroke-width="3"/>
+  <line x1="740" y1="540" x2="1180" y2="540" stroke="#6e7a8a" stroke-width="3"/>
+  <circle cx="100" cy="540" r="10" fill="#6e7a8a"/>
+  <circle cx="1180" cy="540" r="10" fill="#6e7a8a"/>
+  <text x="100" y="610" text-anchor="middle" fill="#6e7a8a" font-size="26">session start</text>
+  <text x="1180" y="610" text-anchor="middle" fill="#6e7a8a" font-size="26">session end</text>
+
+  <!-- Tool call pill in the middle (opaque, sits above timeline gap) -->
+  <rect x="540" y="510" width="200" height="60" rx="14" fill="#1e1e2e" stroke="#a0a0b8" stroke-width="2"/>
+  <text x="640" y="550" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Tool call</text>
+
+  <g class="step" data-step="1">
+    <rect x="60" y="240" width="320" height="180" rx="14" fill="#c678dd" fill-opacity="0.08" stroke="#c678dd" stroke-width="2"/>
+    <path d="M76,240 h288 a16,16 0 0 1 16,16 v52 h-320 v-52 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.14"/>
+    <text x="220" y="282" text-anchor="middle" fill="#c678dd" font-size="28" font-weight="700">SessionStart</text>
+    <text x="220" y="346" text-anchor="middle" fill="#a0a0b8" font-size="26">inject context,</text>
+    <text x="220" y="384" text-anchor="middle" fill="#a0a0b8" font-size="26">print reminders</text>
+    <line x1="170" y1="420" x2="110" y2="530" stroke="#c678dd" stroke-width="2.5"/>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="320" y="700" width="300" height="180" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2"/>
+    <path d="M336,700 h268 a16,16 0 0 1 16,16 v52 h-300 v-52 a16,16 0 0 1 16,-16 z" fill="#e06c75" fill-opacity="0.14"/>
+    <text x="470" y="742" text-anchor="middle" fill="#e06c75" font-size="28" font-weight="700">PreToolUse</text>
+    <text x="470" y="806" text-anchor="middle" fill="#a0a0b8" font-size="26">inspect, then</text>
+    <text x="470" y="844" text-anchor="middle" fill="#a0a0b8" font-size="26">block or allow</text>
+    <line x1="540" y1="700" x2="570" y2="570" stroke="#e06c75" stroke-width="2.5"/>
+  </g>
+
+  <g class="step" data-step="3">
+    <rect x="660" y="700" width="300" height="180" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2"/>
+    <path d="M676,700 h268 a16,16 0 0 1 16,16 v52 h-300 v-52 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+    <text x="810" y="742" text-anchor="middle" fill="#98c379" font-size="28" font-weight="700">PostToolUse</text>
+    <text x="810" y="806" text-anchor="middle" fill="#a0a0b8" font-size="26">format, lint,</text>
+    <text x="810" y="844" text-anchor="middle" fill="#a0a0b8" font-size="26">log</text>
+    <line x1="740" y1="700" x2="710" y2="570" stroke="#98c379" stroke-width="2.5"/>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="460" y="200" width="360" height="180" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <path d="M476,200 h328 a16,16 0 0 1 16,16 v52 h-360 v-52 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+    <text x="640" y="242" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">Notification</text>
+    <text x="640" y="306" text-anchor="middle" fill="#a0a0b8" font-size="26">alerts on long tasks</text>
+    <text x="640" y="344" text-anchor="middle" fill="#a0a0b8" font-size="26">or pending approval</text>
+    <line x1="640" y1="380" x2="640" y2="510" stroke="#4fc1ff" stroke-width="2.5" stroke-dasharray="6 6"/>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="900" y="240" width="320" height="180" rx="14" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2"/>
+    <path d="M916,240 h288 a16,16 0 0 1 16,16 v52 h-320 v-52 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.14"/>
+    <text x="1060" y="282" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Stop</text>
+    <text x="1060" y="346" text-anchor="middle" fill="#a0a0b8" font-size="26">notify, post results,</text>
+    <text x="1060" y="384" text-anchor="middle" fill="#a0a0b8" font-size="26">clean up</text>
+    <line x1="1110" y1="420" x2="1170" y2="530" stroke="#e5c07b" stroke-width="2.5"/>
+  </g>
+
+  <g class="step" data-step="6">
+    <rect x="60" y="940" width="1160" height="80" rx="14" fill="#a0a0b8" fill-opacity="0.08" stroke="#a0a0b8" stroke-width="2"/>
+    <text x="640" y="990" text-anchor="middle" fill="#a0a0b8" font-size="28" font-weight="600">exit 0: success     exit 2: event-specific block or feedback</text>
+  </g>
+
+
+</svg>
+<script>
+  const totalSteps = 6;
+  let current = 0;
+  function render() {
+    document.querySelectorAll('.step').forEach(function(el) {
+      const n = parseInt(el.getAttribute('data-step'), 10);
+      if (n <= current) el.classList.add('visible');
+      else el.classList.remove('visible');
+    });
+  }
+  function advance() {
+    if (current >= totalSteps) return;
+    current++;
+    render();
+  }
+  function goBack() {
+    if (current <= 0) return;
+    current--;
+    render();
+  }
+  const params = new URLSearchParams(window.location.search);
+  const stepParam = params.get('step');
+  if (stepParam === 'all') { current = totalSteps; }
+  else if (stepParam !== null) {
+    const n = parseInt(stepParam, 10);
+    if (!isNaN(n)) current = Math.max(0, Math.min(totalSteps, n));
+  }
+  render();
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { goBack(); }
+    else { advance(); }
+  });
+  document.addEventListener('click', advance);
+</script>
+</body></html>

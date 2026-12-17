@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<title>Claude Predicts, Claude Code Acts, You Verify</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-muted" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#6e7a8a"/>
+    </marker>
+    <marker id="arrow-blue" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#4fc1ff"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#98c379"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="70" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Claude Predicts, Claude Code Acts, You Verify</text>
+  <text x="640" y="110" text-anchor="middle" fill="#6e7a8a" font-size="26">Model choice, the agent layer, and the human check</text>
+
+  <!-- STEP 1: Model choice trade-off -->
+  <g class="step" data-step="1">
+    <rect x="90" y="140" width="340" height="110" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2.2"/>
+    <text x="260" y="185" text-anchor="middle" fill="#c678dd" font-size="30" font-weight="700">Capability</text>
+    <text x="260" y="222" text-anchor="middle" fill="#a0a0b8" font-size="26">harder reasoning</text>
+
+    <rect x="470" y="140" width="340" height="110" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2.2"/>
+    <text x="640" y="185" text-anchor="middle" fill="#4fc1ff" font-size="30" font-weight="700">Speed</text>
+    <text x="640" y="222" text-anchor="middle" fill="#a0a0b8" font-size="26">fast responses</text>
+
+    <rect x="850" y="140" width="340" height="110" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2.2"/>
+    <text x="1020" y="185" text-anchor="middle" fill="#e5c07b" font-size="30" font-weight="700">Cost</text>
+    <text x="1020" y="222" text-anchor="middle" fill="#a0a0b8" font-size="26">cheaper per token</text>
+  </g>
+
+  <!-- STEP 2: Claude model produces decisions and text from context -->
+  <g class="step" data-step="2">
+    <line x1="640" y1="266" x2="640" y2="294" stroke="#6e7a8a" stroke-width="2.5" marker-end="url(#arrow-muted)"/>
+
+    <rect x="40" y="310" width="340" height="140" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2.2"/>
+    <path d="M56,310 h308 a16,16 0 0 1 16,16 v41 h-340 v-41 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.13"/>
+    <text x="210" y="356" text-anchor="middle" fill="#e5c07b" font-size="30" font-weight="700">Context</text>
+    <text x="210" y="402" text-anchor="middle" fill="#a0a0b8" font-size="26">your request,</text>
+    <text x="210" y="436" text-anchor="middle" fill="#a0a0b8" font-size="26">files &amp; results</text>
+
+    <rect x="470" y="310" width="340" height="140" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2.2"/>
+    <path d="M486,310 h308 a16,16 0 0 1 16,16 v41 h-340 v-41 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.13"/>
+    <text x="640" y="356" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">Claude (model)</text>
+    <text x="640" y="402" text-anchor="middle" fill="#a0a0b8" font-size="26">produces decisions</text>
+    <text x="640" y="436" text-anchor="middle" fill="#a0a0b8" font-size="26">and text from context</text>
+
+    <rect x="900" y="310" width="340" height="140" rx="16" fill="#98c379" fill-opacity="0.07" stroke="#98c379" stroke-width="2.2"/>
+    <path d="M916,310 h308 a16,16 0 0 1 16,16 v41 h-340 v-41 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.13"/>
+    <text x="1070" y="356" text-anchor="middle" fill="#98c379" font-size="28" font-weight="700">Decision / Text</text>
+    <text x="1070" y="402" text-anchor="middle" fill="#a0a0b8" font-size="26">reply, or</text>
+    <text x="1070" y="436" text-anchor="middle" fill="#a0a0b8" font-size="26">next tool call</text>
+
+    <line x1="396" y1="380" x2="454" y2="380" stroke="#6e7a8a" stroke-width="2.5" marker-end="url(#arrow-muted)"/>
+    <line x1="826" y1="380" x2="884" y2="380" stroke="#6e7a8a" stroke-width="2.5" marker-end="url(#arrow-muted)"/>
+  </g>
+
+  <!-- STEP 3: Claude Code agent layer and grouped tools -->
+  <g class="step" data-step="3">
+    <line x1="610" y1="466" x2="610" y2="494" stroke="#4fc1ff" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+    <text x="555" y="483" text-anchor="end" fill="#6e7a8a" font-size="26">picks a tool</text>
+
+    <rect x="40" y="510" width="1200" height="300" rx="18" fill="#c678dd" fill-opacity="0.05" stroke="#c678dd" stroke-width="2.2"/>
+    <text x="70" y="552" fill="#c678dd" font-size="32" font-weight="700">Claude Code: the agent layer</text>
+
+    <rect x="70" y="612" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="205" y="657" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">Files</text>
+
+    <rect x="360" y="612" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="495" y="657" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">Search</text>
+
+    <rect x="650" y="612" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="785" y="657" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">Editing</text>
+
+    <rect x="940" y="612" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="1075" y="657" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">Shell</text>
+
+    <rect x="215" y="722" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="350" y="767" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">Git</text>
+
+    <rect x="505" y="722" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="640" y="767" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">MCP</text>
+
+    <rect x="795" y="722" width="270" height="70" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="930" y="767" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="600">Subagents</text>
+  </g>
+
+  <!-- STEP 4: Tool results return to context, model selects next action -->
+  <g class="step" data-step="4">
+    <line x1="670" y1="494" x2="670" y2="466" stroke="#98c379" stroke-width="2.5" stroke-dasharray="7 6" marker-end="url(#arrow-green)"/>
+    <text x="725" y="483" text-anchor="start" fill="#98c379" font-size="26">result to context</text>
+  </g>
+
+  <!-- STEP 5: Human verification and final summary -->
+  <g class="step" data-step="5">
+    <line x1="640" y1="826" x2="640" y2="894" stroke="#6e7a8a" stroke-width="2.5" marker-end="url(#arrow-muted)"/>
+
+    <rect x="140" y="910" width="1000" height="110" rx="18" fill="#98c379" fill-opacity="0.06" stroke="#98c379" stroke-width="2.2"/>
+    <text x="640" y="952" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">You verify</text>
+    <text x="640" y="996" text-anchor="middle" font-size="28" font-weight="600"><tspan fill="#4fc1ff">Claude predicts. </tspan><tspan fill="#c678dd">Claude Code acts. </tspan><tspan fill="#98c379">You verify.</tspan></text>
+  </g>
+</svg>
+<script>
+  const totalSteps = 5;
+  let current = 0;
+  function advance() {
+    if (current >= totalSteps) return;
+    current++;
+    const el = document.querySelector('[data-step="' + current + '"]');
+    if (el) el.classList.add('visible');
+  }
+  function goBack() {
+    if (current <= 0) return;
+    const el = document.querySelector('[data-step="' + current + '"]');
+    if (el) el.classList.remove('visible');
+    current--;
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { goBack(); }
+    else { advance(); }
+  });
+  document.addEventListener('click', advance);
+</script>
+</body></html>

@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrDelegate" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4fc1ff"/></marker>
+    <marker id="arrReturn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#98c379"/></marker>
+  </defs>
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="72" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Configured subagents</text>
+  <text x="640" y="116" text-anchor="middle" fill="#6e7a8a" font-size="26">a named, reusable specialist your whole team can call</text>
+
+  <!-- Main session -->
+  <rect x="380" y="160" width="520" height="160" rx="16" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2.5"/>
+  <path d="M396,160 h488 a16,16 0 0 1 16,16 v46 h-520 v-46 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.14"/>
+  <text x="640" y="204" text-anchor="middle" fill="#e5c07b" font-size="30" font-weight="700">Main session</text>
+  <text x="640" y="262" text-anchor="middle" fill="#a0a0b8" font-size="26">stays focused on the big picture,</text>
+  <text x="640" y="300" text-anchor="middle" fill="#a0a0b8" font-size="26">delegates by name via Agent</text>
+
+  <line x1="560" y1="320" x2="420" y2="410" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrDelegate)"/>
+  <text x="360" y="378" fill="#4fc1ff" font-size="26">delegate</text>
+  <line x1="620" y1="410" x2="700" y2="320" stroke="#98c379" stroke-width="3" marker-end="url(#arrReturn)"/>
+  <text x="705" y="378" fill="#98c379" font-size="26">summary back</text>
+
+  <!-- The subagent file -->
+  <rect x="120" y="410" width="620" height="300" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2"/>
+  <path d="M136,410 h588 a16,16 0 0 1 16,16 v46 h-620 v-46 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.13"/>
+  <text x="150" y="454" fill="#c678dd" font-size="27" font-weight="700">.claude/agents/test-writer.md</text>
+  <text x="150" y="512" fill="#a0a0b8" font-size="26">name + description: when to delegate</text>
+  <text x="150" y="558" fill="#a0a0b8" font-size="26">tools, model, skills, memory, limits</text>
+  <text x="150" y="604" fill="#a0a0b8" font-size="26">preloaded API conventions skill</text>
+  <text x="150" y="650" fill="#a0a0b8" font-size="26">project memory across sessions</text>
+  <text x="150" y="688" fill="#6e7a8a" font-size="26">markdown with YAML frontmatter</text>
+
+  <!-- Two guarantees -->
+  <rect x="780" y="410" width="380" height="140" rx="14" fill="#98c379" fill-opacity="0.07" stroke="#98c379" stroke-width="2"/>
+  <text x="810" y="456" fill="#98c379" font-size="27" font-weight="700">Real isolation</text>
+  <text x="810" y="500" fill="#a0a0b8" font-size="26">unavailable tools are removed,</text>
+  <text x="810" y="536" fill="#a0a0b8" font-size="26">not just advisory</text>
+
+  <rect x="780" y="570" width="380" height="140" rx="14" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="810" y="616" fill="#4fc1ff" font-size="27" font-weight="700">Own context window</text>
+  <text x="810" y="660" fill="#a0a0b8" font-size="26">specialist returns a</text>
+  <text x="810" y="696" fill="#a0a0b8" font-size="26">focused summary</text>
+
+  <!-- Commit banner -->
+  <rect x="120" y="760" width="1040" height="250" rx="16" fill="#e5c07b" fill-opacity="0.06" stroke="#e5c07b" stroke-width="2"/>
+  <path d="M136,760 h1008 a16,16 0 0 1 16,16 v46 h-1040 v-46 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.12"/>
+  <text x="640" y="804" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">commit .claude/agents/ and the whole team gets the crew</text>
+  <text x="640" y="866" text-anchor="middle" fill="#a0a0b8" font-size="26">test-writer, migration-reviewer, security-reviewer</text>
+  <text x="640" y="910" text-anchor="middle" fill="#a0a0b8" font-size="26">the same specialists the moment they clone the repo</text>
+  <text x="640" y="966" text-anchor="middle" fill="#6e7a8a" font-size="26">optional worktree isolation keeps independent edits separate</text>
+</svg>

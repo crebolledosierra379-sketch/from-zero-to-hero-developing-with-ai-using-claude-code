@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="70" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Course Roadmap</text>
+  <text x="670" y="112" text-anchor="middle" fill="#6e7a8a" font-size="26">Claude Code fundamentals through multi-agent orchestration</text>
+
+  <g><rect x="60" y="150" width="360" height="180" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/><text x="84" y="190" fill="#6e7a8a" font-size="26" font-weight="700">01</text><text x="240" y="245" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">Course Intro</text><text x="236" y="290" text-anchor="middle" fill="#a0a0b8" font-size="26">What you're watching now</text></g>
+  <g><rect x="460" y="150" width="360" height="180" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/><text x="484" y="190" fill="#6e7a8a" font-size="26" font-weight="700">02</text><text x="640" y="245" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">Getting Started</text><text x="640" y="290" text-anchor="middle" fill="#a0a0b8" font-size="26">Install and surfaces</text></g>
+  <g><rect x="860" y="150" width="360" height="180" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/><text x="884" y="190" fill="#6e7a8a" font-size="26" font-weight="700">03</text><text x="1040" y="245" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">First Steps</text><text x="1040" y="290" text-anchor="middle" fill="#a0a0b8" font-size="26">Prompts and modes</text></g>
+
+  <g><rect x="60" y="360" width="360" height="180" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2"/><text x="84" y="400" fill="#6e7a8a" font-size="26" font-weight="700">04</text><text x="240" y="455" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Prompts, Context</text><text x="240" y="500" text-anchor="middle" fill="#a0a0b8" font-size="26">Context and models</text></g>
+  <g><rect x="460" y="360" width="360" height="180" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2"/><text x="484" y="400" fill="#6e7a8a" font-size="26" font-weight="700">05</text><text x="640" y="455" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Understand, Build</text><text x="640" y="500" text-anchor="middle" fill="#a0a0b8" font-size="26">Explore and implement</text></g>
+  <g><rect x="860" y="360" width="360" height="180" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2"/><text x="884" y="400" fill="#6e7a8a" font-size="26" font-weight="700">06</text><text x="1040" y="455" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Polish</text><text x="1040" y="500" text-anchor="middle" fill="#a0a0b8" font-size="26">Debug and refactor</text></g>
+
+  <g><rect x="60" y="570" width="360" height="180" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2"/><text x="84" y="610" fill="#6e7a8a" font-size="26" font-weight="700">07</text><text x="240" y="665" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">Git and PRs</text><text x="240" y="710" text-anchor="middle" fill="#a0a0b8" font-size="26">Branches and review</text></g>
+  <g><rect x="460" y="570" width="360" height="180" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2"/><text x="484" y="610" fill="#6e7a8a" font-size="26" font-weight="700">08</text><text x="640" y="665" text-anchor="middle" fill="#c678dd" font-size="28" font-weight="700">Customize</text><text x="640" y="710" text-anchor="middle" fill="#a0a0b8" font-size="26">Skills and subagents</text></g>
+  <g><rect x="860" y="570" width="360" height="180" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2"/><text x="884" y="610" fill="#6e7a8a" font-size="26" font-weight="700">09</text><text x="1040" y="665" text-anchor="middle" fill="#c678dd" font-size="28" font-weight="700">Automate</text><text x="1040" y="710" text-anchor="middle" fill="#a0a0b8" font-size="26">Hooks, MCP, and CI</text></g>
+
+  <rect x="60" y="790" width="1160" height="150" rx="18" fill="#98c379" fill-opacity="0.09" stroke="#98c379" stroke-width="2.5"/>
+  <circle cx="145" cy="865" r="40" fill="#1e1e2e" stroke="#98c379" stroke-width="3"/>
+  <text x="145" y="877" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">10</text>
+  <text x="665" y="850" text-anchor="middle" fill="#98c379" font-size="33" font-weight="700">Orchestrate multiple agents</text>
+  <text x="665" y="898" text-anchor="middle" fill="#a0a0b8" font-size="26">Background agents, nesting, worktrees, and Agent View</text>
+
+  <rect x="180" y="985" width="24" height="24" rx="4" fill="#4fc1ff"/><text x="216" y="1006" fill="#a0a0b8" font-size="26">Basics</text>
+  <rect x="405" y="985" width="24" height="24" rx="4" fill="#e5c07b"/><text x="441" y="1006" fill="#a0a0b8" font-size="26">Development workflow</text>
+  <rect x="745" y="985" width="24" height="24" rx="4" fill="#c678dd"/><text x="781" y="1006" fill="#a0a0b8" font-size="26">Extend</text>
+  <rect x="945" y="985" width="24" height="24" rx="4" fill="#98c379"/><text x="981" y="1006" fill="#a0a0b8" font-size="26">Orchestrate</text>
+</svg>

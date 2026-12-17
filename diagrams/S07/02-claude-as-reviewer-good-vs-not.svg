@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Claude as a code reviewer</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">what it is good at  -  and what it is not</text>
+
+  <!-- LEFT column: Good at -->
+  <rect x="60" y="160" width="560" height="760" rx="16" fill="#98c379" fill-opacity="0.06" stroke="#98c379" stroke-width="2"/>
+  <path d="M76,160 h528 a16,16 0 0 1 16,16 v60 h-560 v-60 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+  <text x="340" y="206" text-anchor="middle" fill="#98c379" font-size="32" font-weight="700">Good at</text>
+
+  <rect x="90" y="280" width="500" height="140" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="1.5"/>
+  <text x="114" y="324" fill="#e0e0e0" font-size="28" font-weight="600">Summarising the PR</text>
+  <text x="114" y="362" fill="#a0a0b8" font-size="26">what it does in plain language,</text>
+  <text x="114" y="396" fill="#a0a0b8" font-size="26">for a reader coming in cold</text>
+
+  <rect x="90" y="438" width="500" height="140" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="1.5"/>
+  <text x="114" y="482" fill="#e0e0e0" font-size="28" font-weight="600">Highlighting risk areas</text>
+  <text x="114" y="520" fill="#a0a0b8" font-size="26">which parts of the diff carry</text>
+  <text x="114" y="554" fill="#a0a0b8" font-size="26">the most behavioural risk</text>
+
+  <rect x="90" y="596" width="500" height="140" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="1.5"/>
+  <text x="114" y="640" fill="#e0e0e0" font-size="28" font-weight="600">Surface-level issues</text>
+  <text x="114" y="678" fill="#a0a0b8" font-size="26">status codes, null checks,</text>
+  <text x="114" y="712" fill="#a0a0b8" font-size="26">naming, convention violations</text>
+
+  <rect x="90" y="754" width="500" height="140" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="1.5"/>
+  <text x="114" y="798" fill="#e0e0e0" font-size="28" font-weight="600">Drafting comment text</text>
+  <text x="114" y="836" fill="#a0a0b8" font-size="26">collegial wording you can</text>
+  <text x="114" y="870" fill="#a0a0b8" font-size="26">edit and post directly</text>
+
+  <!-- RIGHT column: Not good at -->
+  <rect x="660" y="160" width="560" height="760" rx="16" fill="#e06c75" fill-opacity="0.06" stroke="#e06c75" stroke-width="2"/>
+  <path d="M676,160 h528 a16,16 0 0 1 16,16 v60 h-560 v-60 a16,16 0 0 1 16,-16 z" fill="#e06c75" fill-opacity="0.14"/>
+  <text x="940" y="206" text-anchor="middle" fill="#e06c75" font-size="32" font-weight="700">Not good at</text>
+
+  <rect x="690" y="280" width="500" height="140" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="1.5"/>
+  <text x="714" y="324" fill="#e0e0e0" font-size="28" font-weight="600">Domain correctness</text>
+  <text x="714" y="362" fill="#a0a0b8" font-size="26">whether the business logic is</text>
+  <text x="714" y="396" fill="#a0a0b8" font-size="26">actually right for your product</text>
+
+  <rect x="690" y="438" width="500" height="140" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="1.5"/>
+  <text x="714" y="482" fill="#e0e0e0" font-size="28" font-weight="600">Architectural fit</text>
+  <text x="714" y="520" fill="#a0a0b8" font-size="26">decisions made outside the</text>
+  <text x="714" y="554" fill="#a0a0b8" font-size="26">scope of this PR</text>
+
+  <rect x="690" y="596" width="500" height="140" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="1.5"/>
+  <text x="714" y="640" fill="#e0e0e0" font-size="28" font-weight="600">Undocumented history</text>
+  <text x="714" y="678" fill="#a0a0b8" font-size="26">team context that lives only</text>
+  <text x="714" y="712" fill="#a0a0b8" font-size="26">in people's heads</text>
+
+  <rect x="690" y="754" width="500" height="140" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="1.5"/>
+  <text x="714" y="798" fill="#e0e0e0" font-size="28" font-weight="600">Final accountability</text>
+  <text x="714" y="836" fill="#a0a0b8" font-size="26">deciding whether a flagged</text>
+  <text x="714" y="870" fill="#a0a0b8" font-size="26">concern actually matters</text>
+
+  <!-- Footer rule -->
+  <rect x="60" y="960" width="1160" height="70" rx="14" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="2"/>
+  <text x="640" y="1004" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="600">use Claude for the left list  -  the right list is still your job</text>
+</svg>

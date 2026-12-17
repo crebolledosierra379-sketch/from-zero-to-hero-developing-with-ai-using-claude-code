@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+
+  <defs>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4fc1ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#98c379"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e5c07b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Claude Code on GitHub</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">related workflows with different permissions</text>
+
+  <!-- Central hub -->
+  <rect x="440" y="460" width="400" height="180" rx="16" fill="#c678dd" fill-opacity="0.10" stroke="#c678dd" stroke-width="2.5"/>
+  <text x="640" y="520" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">Your repo</text>
+  <text x="640" y="562" text-anchor="middle" fill="#e0e0e0" font-size="28">on GitHub</text>
+  <text x="640" y="602" text-anchor="middle" fill="#a0a0b8" font-size="26">App and workflows configured</text>
+
+  <!-- Top card: Issue mentions -->
+  <rect x="180" y="180" width="920" height="180" rx="16" fill="#4fc1ff" fill-opacity="0.06" stroke="#4fc1ff" stroke-width="2"/>
+  <path d="M196,180 h888 a16,16 0 0 1 16,16 v54 h-920 v-54 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+  <text x="210" y="222" fill="#4fc1ff" font-size="30" font-weight="700">1.  Actions: @claude mentions</text>
+  <text x="210" y="290" fill="#e0e0e0" font-size="28">comment <tspan fill="#4fc1ff" font-weight="600">@claude</tspan> on an issue or PR thread</text>
+  <text x="210" y="332" fill="#a0a0b8" font-size="26">Action runs on a GitHub runner and responds in the thread</text>
+
+  <!-- Bottom-left card: PR review -->
+  <rect x="60" y="710" width="540" height="220" rx="16" fill="#98c379" fill-opacity="0.06" stroke="#98c379" stroke-width="2"/>
+  <path d="M76,710 h508 a16,16 0 0 1 16,16 v54 h-540 v-54 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+  <text x="90" y="752" fill="#98c379" font-size="30" font-weight="700">2.  Managed Code Review</text>
+  <text x="90" y="818" fill="#e0e0e0" font-size="28">multi-agent review with verification</text>
+  <text x="90" y="856" fill="#a0a0b8" font-size="26">posts inline findings and a</text>
+  <text x="90" y="890" fill="#a0a0b8" font-size="26">neutral check run</text>
+
+  <!-- Bottom-right card: Actions / CI -->
+  <rect x="680" y="710" width="540" height="220" rx="16" fill="#e5c07b" fill-opacity="0.06" stroke="#e5c07b" stroke-width="2"/>
+  <path d="M696,710 h508 a16,16 0 0 1 16,16 v54 h-540 v-54 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.14"/>
+  <text x="710" y="752" fill="#e5c07b" font-size="30" font-weight="700">3.  Custom Actions automation</text>
+  <text x="710" y="818" fill="#e0e0e0" font-size="28">runs on events, labels, cron</text>
+  <text x="710" y="856" fill="#a0a0b8" font-size="26">scoped tasks: review, triage,</text>
+  <text x="710" y="890" fill="#a0a0b8" font-size="26">implementation, summaries</text>
+
+  <!-- Arrows from cards to hub -->
+  <line x1="640" y1="362" x2="640" y2="452" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  <line x1="430" y1="710" x2="510" y2="648" stroke="#98c379" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  <line x1="850" y1="710" x2="770" y2="648" stroke="#e5c07b" stroke-width="3" marker-end="url(#arrowGold)"/>
+
+  <!-- Footer rule -->
+  <rect x="60" y="970" width="1160" height="70" rx="14" fill="#a0a0b8" fill-opacity="0.08" stroke="#a0a0b8" stroke-width="2"/>
+  <text x="640" y="1014" text-anchor="middle" fill="#a0a0b8" font-size="28" font-weight="600">different execution and access, keep permissions minimal</text>
+</svg>

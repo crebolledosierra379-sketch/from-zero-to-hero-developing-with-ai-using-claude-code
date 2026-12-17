@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<title>Headless mode dataflow</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#a0a0b8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#98c379"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e06c75"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4fc1ff"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e5c07b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Headless mode dataflow</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">claude -p: stdin, result, process status</text>
+
+  <!-- Always-visible center: claude -p box -->
+  <rect x="440" y="430" width="400" height="200" rx="16" fill="#c678dd" fill-opacity="0.10" stroke="#c678dd" stroke-width="2.5"/>
+  <path d="M456,430 h368 a16,16 0 0 1 16,16 v52 h-400 v-52 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.18"/>
+  <text x="640" y="472" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">claude -p</text>
+  <text x="640" y="530" text-anchor="middle" fill="#a0a0b8" font-size="26">single non-interactive run</text>
+  <text x="640" y="568" text-anchor="middle" fill="#a0a0b8" font-size="26">non-interactive permission policy</text>
+  <text x="640" y="606" text-anchor="middle" fill="#a0a0b8" font-size="26">exits when done</text>
+
+  <g class="step" data-step="1">
+    <rect x="60" y="280" width="320" height="210" rx="14" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+    <path d="M76,280 h288 a16,16 0 0 1 16,16 v50 h-320 v-50 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+    <text x="220" y="320" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">stdin</text>
+    <text x="220" y="380" text-anchor="middle" fill="#a0a0b8" font-size="26">git diff,</text>
+    <text x="220" y="416" text-anchor="middle" fill="#a0a0b8" font-size="26">cat error.log,</text>
+    <text x="220" y="452" text-anchor="middle" fill="#a0a0b8" font-size="26">echo "..."</text>
+    <line x1="380" y1="370" x2="438" y2="470" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="60" y="500" width="320" height="120" rx="14" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2"/>
+    <text x="220" y="548" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="700">prompt arg</text>
+    <text x="220" y="592" text-anchor="middle" fill="#a0a0b8" font-size="26">"summarize this diff"</text>
+    <line x1="380" y1="560" x2="438" y2="590" stroke="#e5c07b" stroke-width="3" marker-end="url(#arrowYellow)"/>
+  </g>
+
+  <g class="step" data-step="3">
+    <rect x="900" y="280" width="320" height="210" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2"/>
+    <path d="M916,280 h288 a16,16 0 0 1 16,16 v50 h-320 v-50 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+    <text x="1060" y="320" text-anchor="middle" fill="#98c379" font-size="28" font-weight="700">stdout</text>
+    <text x="1060" y="380" text-anchor="middle" fill="#a0a0b8" font-size="26">text answer  or</text>
+    <text x="1060" y="416" text-anchor="middle" fill="#a0a0b8" font-size="26">JSON via</text>
+    <text x="1060" y="452" text-anchor="middle" fill="#a0a0b8" font-size="26">JSON output format</text>
+    <line x1="842" y1="470" x2="898" y2="370" stroke="#98c379" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="900" y="500" width="320" height="160" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2"/>
+    <text x="1060" y="546" text-anchor="middle" fill="#e06c75" font-size="28" font-weight="700">exit code</text>
+    <text x="1060" y="590" text-anchor="middle" fill="#a0a0b8" font-size="26">0 = completed</text>
+    <text x="1060" y="626" text-anchor="middle" fill="#a0a0b8" font-size="26">nonzero = error</text>
+    <line x1="842" y1="590" x2="898" y2="560" stroke="#e06c75" stroke-width="3" marker-end="url(#arrowRed)"/>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="60" y="780" width="1160" height="240" rx="14" fill="#a0a0b8" fill-opacity="0.06" stroke="#a0a0b8" stroke-width="2"/>
+    <text x="640" y="828" text-anchor="middle" fill="#e0e0e0" font-size="30" font-weight="700">composes with anything in your shell</text>
+    <text x="640" y="884" text-anchor="middle" fill="#a0a0b8" font-size="26">git diff | claude -p "..."</text>
+    <text x="640" y="924" text-anchor="middle" fill="#a0a0b8" font-size="26">cat error.log | claude -p "..."</text>
+    <text x="640" y="978" text-anchor="middle" fill="#e5c07b" font-size="26">pre-commit hook   /   cron   /   CI step</text>
+  </g>
+</svg>
+<script>
+  const totalSteps = 5;
+  let current = 0;
+  function render() {
+    document.querySelectorAll('.step').forEach(function(el) {
+      const n = parseInt(el.getAttribute('data-step'), 10);
+      if (n <= current) el.classList.add('visible');
+      else el.classList.remove('visible');
+    });
+  }
+  function advance() {
+    if (current >= totalSteps) return;
+    current++;
+    render();
+  }
+  function goBack() {
+    if (current <= 0) return;
+    current--;
+    render();
+  }
+  const params = new URLSearchParams(window.location.search);
+  const stepParam = params.get('step');
+  if (stepParam === 'all') { current = totalSteps; }
+  else if (stepParam !== null) {
+    const n = parseInt(stepParam, 10);
+    if (!isNaN(n)) current = Math.max(0, Math.min(totalSteps, n));
+  }
+  render();
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { goBack(); }
+    else { advance(); }
+  });
+  document.addEventListener('click', advance);
+</script>
+</body></html>

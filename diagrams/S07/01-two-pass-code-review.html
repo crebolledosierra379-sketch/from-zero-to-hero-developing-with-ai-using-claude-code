@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<title>Two-pass code review</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+
+  <defs>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c678dd"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4fc1ff"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#98c379"/>
+    </marker>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#e5c07b"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Two-pass code review</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">Claude first, human second  -  cheap pass before the valuable pass</text>
+
+  <g class="step" data-step="1">
+    <rect x="60" y="320" width="180" height="160" rx="14" fill="#a0a0b8" fill-opacity="0.06" stroke="#a0a0b8" stroke-width="2"/>
+    <text x="150" y="394" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Your</text>
+    <text x="150" y="428" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">diff</text>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="290" y="180" width="340" height="440" rx="16" fill="#4fc1ff" fill-opacity="0.06" stroke="#4fc1ff" stroke-width="2"/>
+    <path d="M306,180 h308 a16,16 0 0 1 16,16 v54 h-340 v-54 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.14"/>
+    <text x="460" y="220" text-anchor="middle" fill="#4fc1ff" font-size="30" font-weight="700">Pass 1  -  Claude</text>
+    <text x="460" y="292" text-anchor="middle" fill="#a0a0b8" font-size="26">fast, cheap, no judgement</text>
+    <text x="316" y="352" fill="#e0e0e0" font-size="26">- wrong status codes</text>
+    <text x="316" y="390" fill="#e0e0e0" font-size="26">- missing tests</text>
+    <text x="316" y="428" fill="#e0e0e0" font-size="26">- naming, conventions</text>
+    <text x="316" y="466" fill="#e0e0e0" font-size="26">- obvious mistakes</text>
+    <line x1="240" y1="400" x2="282" y2="400" stroke="#4fc1ff" stroke-width="3" marker-end="url(#arrowBlue)"/>
+  </g>
+
+  <g class="step" data-step="3">
+    <path d="M 460 628 L 460 720 L 150 720 L 150 488" fill="none" stroke="#e5c07b" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrowGold)"/>
+    <text x="305" y="764" text-anchor="middle" fill="#e5c07b" font-size="26" font-weight="600">small fixes applied</text>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="680" y="180" width="340" height="440" rx="16" fill="#98c379" fill-opacity="0.06" stroke="#98c379" stroke-width="2"/>
+    <path d="M696,180 h308 a16,16 0 0 1 16,16 v54 h-340 v-54 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+    <text x="850" y="220" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">Pass 2  -  Human</text>
+    <text x="850" y="292" text-anchor="middle" fill="#a0a0b8" font-size="26">slower, more valuable</text>
+    <text x="706" y="352" fill="#e0e0e0" font-size="26">- intent</text>
+    <text x="706" y="390" fill="#e0e0e0" font-size="26">- business correctness</text>
+    <text x="706" y="428" fill="#e0e0e0" font-size="26">- architectural fit</text>
+    <text x="706" y="466" fill="#e0e0e0" font-size="26">- team history</text>
+    <line x1="630" y1="400" x2="672" y2="400" stroke="#98c379" stroke-width="3" marker-end="url(#arrowGreen)"/>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="1070" y="320" width="150" height="160" rx="14" fill="#c678dd" fill-opacity="0.08" stroke="#c678dd" stroke-width="2"/>
+    <text x="1145" y="394" text-anchor="middle" fill="#c678dd" font-size="28" font-weight="700">Merge</text>
+    <text x="1145" y="428" text-anchor="middle" fill="#a0a0b8" font-size="26">ready</text>
+    <line x1="1020" y1="400" x2="1062" y2="400" stroke="#c678dd" stroke-width="3" marker-end="url(#arrowPurple)"/>
+    <rect x="60" y="850" width="1160" height="80" rx="14" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="2"/>
+    <text x="640" y="900" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="600">arrive at human review with the low-hanging fruit already picked</text>
+  </g>
+
+</svg>
+<script>
+  const totalSteps = 5;
+  const steps = [...document.querySelectorAll('.step')];
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+
+  function render() {
+    steps.forEach(step => step.classList.toggle('visible', Number(step.dataset.step) <= current));
+  }
+
+  function advance() {
+    current = Math.min(current + 1, totalSteps);
+    render();
+  }
+
+  function goBack() {
+    current = Math.max(current - 1, 0);
+    render();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      goBack();
+    } else {
+      advance();
+    }
+  });
+  document.addEventListener('click', advance);
+  render();
+</script>
+</body></html>

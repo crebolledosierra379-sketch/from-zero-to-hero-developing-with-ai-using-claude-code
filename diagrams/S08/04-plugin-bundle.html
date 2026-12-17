@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"/>
+<title>What is in a plugin</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+  body { display: flex; justify-content: flex-end; align-items: center; }
+  svg { width: 66.6667%; height: 100%; display: block; }
+  .step { opacity: 0; transition: opacity 0.2s ease-out; }
+  .step.visible { opacity: 1; }
+</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+
+  <defs>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#c678dd"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">What is in a plugin</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">one versioned bundle, one install</text>
+
+  <g class="step" data-step="1">
+    <rect x="60" y="180" width="640" height="740" rx="16" fill="#c678dd" fill-opacity="0.06" stroke="#c678dd" stroke-width="2.5"/>
+    <path d="M76,180 h608 a16,16 0 0 1 16,16 v60 h-640 v-60 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.14"/>
+    <text x="380" y="226" text-anchor="middle" fill="#c678dd" font-size="30" font-weight="700">Plugin manifest and root</text>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="100" y="272" width="560" height="124" rx="14" fill="#4fc1ff" fill-opacity="0.10" stroke="#4fc1ff" stroke-width="2"/>
+    <text x="124" y="328" fill="#4fc1ff" font-size="28" font-weight="700">Skills and commands</text>
+    <text x="124" y="362" fill="#a0a0b8" font-size="26">/new-endpoint, /review-pr</text>
+  </g>
+
+  <g class="step" data-step="3">
+    <rect x="100" y="436" width="560" height="124" rx="14" fill="#98c379" fill-opacity="0.10" stroke="#98c379" stroke-width="2"/>
+    <text x="124" y="492" fill="#98c379" font-size="28" font-weight="700">Agents and output styles</text>
+    <text x="124" y="526" fill="#a0a0b8" font-size="26">test-writer, Team Concise</text>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="100" y="600" width="560" height="124" rx="14" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="2"/>
+    <text x="124" y="656" fill="#e5c07b" font-size="28" font-weight="700">Hooks and settings</text>
+    <text x="124" y="690" fill="#a0a0b8" font-size="26">guardrails and defaults</text>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="100" y="764" width="560" height="124" rx="14" fill="#e06c75" fill-opacity="0.10" stroke="#e06c75" stroke-width="2"/>
+    <text x="124" y="820" fill="#e06c75" font-size="28" font-weight="700">MCP and LSP servers</text>
+    <text x="124" y="854" fill="#a0a0b8" font-size="26">external tools and code intelligence</text>
+  </g>
+
+  <g class="step" data-step="6">
+    <line x1="718" y1="530" x2="800" y2="530" stroke="#c678dd" stroke-width="3" marker-end="url(#arrowPurple)"/>
+    <text x="759" y="505" text-anchor="middle" fill="#c678dd" font-size="26" font-weight="600">install</text>
+
+    <rect x="820" y="320" width="400" height="420" rx="16" fill="#a0a0b8" fill-opacity="0.06" stroke="#a0a0b8" stroke-width="2"/>
+    <path d="M836,320 h368 a16,16 0 0 1 16,16 v60 h-400 v-60 a16,16 0 0 1 16,-16 z" fill="#a0a0b8" fill-opacity="0.14"/>
+    <text x="1020" y="366" text-anchor="middle" fill="#a0a0b8" font-size="28" font-weight="700">New developer</text>
+
+    <rect x="850" y="430" width="340" height="56" rx="10" fill="#4fc1ff" fill-opacity="0.10" stroke="#4fc1ff" stroke-width="1.5"/>
+    <text x="870" y="468" fill="#e0e0e0" font-size="26">Skills and commands</text>
+
+    <rect x="850" y="498" width="340" height="56" rx="10" fill="#98c379" fill-opacity="0.10" stroke="#98c379" stroke-width="1.5"/>
+    <text x="870" y="536" fill="#e0e0e0" font-size="26">Agents and output styles</text>
+
+    <rect x="850" y="566" width="340" height="56" rx="10" fill="#e5c07b" fill-opacity="0.10" stroke="#e5c07b" stroke-width="1.5"/>
+    <text x="870" y="604" fill="#e0e0e0" font-size="26">Hooks and settings</text>
+
+    <rect x="850" y="634" width="340" height="56" rx="10" fill="#e06c75" fill-opacity="0.10" stroke="#e06c75" stroke-width="1.5"/>
+    <text x="870" y="672" fill="#e0e0e0" font-size="26">MCP and LSP</text>
+
+    <rect x="60" y="960" width="1160" height="80" rx="14" fill="#c678dd" fill-opacity="0.10" stroke="#c678dd" stroke-width="2"/>
+    <text x="640" y="1010" text-anchor="middle" fill="#c678dd" font-size="28" font-weight="600">/plugin install name@marketplace, inspect before enabling</text>
+  </g>
+
+</svg>
+<script>
+  const totalSteps = 6;
+  let current = 0;
+  function render() {
+    document.querySelectorAll('.step').forEach(function (el) {
+      const n = parseInt(el.getAttribute('data-step'), 10);
+      if (n <= current) el.classList.add('visible');
+      else el.classList.remove('visible');
+    });
+  }
+  function advance() {
+    if (current >= totalSteps) return;
+    current++;
+    render();
+  }
+  function goBack() {
+    if (current <= 0) return;
+    current--;
+    render();
+  }
+  const params = new URLSearchParams(window.location.search);
+  const stepParam = params.get('step');
+  if (stepParam === 'all') {
+    current = totalSteps;
+  } else if (stepParam !== null) {
+    const n = parseInt(stepParam, 10);
+    if (!isNaN(n)) current = Math.max(0, Math.min(totalSteps, n));
+  }
+  render();
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') { goBack(); }
+    else { advance(); }
+  });
+  document.addEventListener('click', advance);
+</script>
+</body></html>

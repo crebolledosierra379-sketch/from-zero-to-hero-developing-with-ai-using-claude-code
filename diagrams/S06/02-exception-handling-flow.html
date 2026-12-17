@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Exception Handling Flow</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+    body { display: flex; justify-content: flex-end; align-items: center; }
+    svg { width: 66.6667%; height: 100%; display: block; }
+    .step { opacity: 0; transition: opacity 0.2s ease-out; }
+    .step.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-muted" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#6e7a8a"/>
+    </marker>
+    <marker id="arrow-red" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#e06c75"/>
+    </marker>
+    <marker id="arrow-green" markerWidth="12" markerHeight="8" refX="11" refY="4" orient="auto">
+      <polygon points="0 0, 12 4, 0 8" fill="#98c379"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="80" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Exception Handling Flow</text>
+  <text x="640" y="124" text-anchor="middle" fill="#6e7a8a" font-size="26">what the caller sees when the service throws</text>
+
+  <rect x="40" y="150" width="280" height="120" rx="16" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="180" y="200" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">POST /api/orders</text>
+  <text x="180" y="240" text-anchor="middle" fill="#a0a0b8" font-size="26">caller request</text>
+
+  <line x1="340" y1="210" x2="360" y2="210" stroke="#6e7a8a" stroke-width="3" marker-end="url(#arrow-muted)"/>
+
+  <rect x="380" y="150" width="300" height="120" rx="16" fill="#a0a0b8" fill-opacity="0.06" stroke="#a0a0b8" stroke-width="2"/>
+  <text x="530" y="200" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="700">OrdersController</text>
+  <text x="530" y="240" text-anchor="middle" fill="#a0a0b8" font-size="26">no local try / catch</text>
+
+  <line x1="700" y1="210" x2="720" y2="210" stroke="#6e7a8a" stroke-width="3" marker-end="url(#arrow-muted)"/>
+
+  <rect x="740" y="150" width="500" height="120" rx="16" fill="#a0a0b8" fill-opacity="0.06" stroke="#a0a0b8" stroke-width="2"/>
+  <text x="990" y="200" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="700">OrderService.CreateAsync</text>
+  <text x="990" y="240" text-anchor="middle" fill="#a0a0b8" font-size="26">controlled validation failure</text>
+
+  <g class="step" data-step="1">
+    <rect x="270" y="310" width="740" height="120" rx="16" fill="#e06c75" fill-opacity="0.12" stroke="#e06c75" stroke-width="2.5"/>
+    <text x="640" y="360" text-anchor="middle" fill="#e06c75" font-size="28" font-weight="700">throw OrderValidationException</text>
+  </g>
+  <g class="step" data-step="6">
+    <text x="640" y="400" text-anchor="middle" fill="#e5c07b" font-size="26" font-weight="600">one handler keeps controllers thin and responses consistent</text>
+  </g>
+
+  <rect x="40" y="470" width="580" height="570" rx="16" fill="#e06c75" fill-opacity="0.05" stroke="#e06c75" stroke-width="2"/>
+  <path d="M56,470 h548 a16,16 0 0 1 16,16 v58 h-580 v-58 a16,16 0 0 1 16,-16 z" fill="#e06c75" fill-opacity="0.14"/>
+  <text x="330" y="522" text-anchor="middle" fill="#e06c75" font-size="30" font-weight="700">Without a handler</text>
+
+  <rect x="660" y="470" width="580" height="570" rx="16" fill="#98c379" fill-opacity="0.05" stroke="#98c379" stroke-width="2"/>
+  <path d="M676,470 h548 a16,16 0 0 1 16,16 v58 h-580 v-58 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+  <text x="950" y="522" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">With GlobalExceptionHandler</text>
+
+  <g class="step" data-step="2">
+    <rect x="70" y="570" width="520" height="170" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2"/>
+    <text x="94" y="622" fill="#e0e0e0" font-size="28" font-weight="600">Bubbles up uncaught</text>
+    <text x="94" y="666" fill="#a0a0b8" font-size="26">Default server response</text>
+    <text x="94" y="704" fill="#a0a0b8" font-size="26">without caller-safe detail</text>
+  </g>
+
+  <g class="step" data-step="3">
+    <line x1="330" y1="760" x2="330" y2="780" stroke="#e06c75" stroke-width="3" marker-end="url(#arrow-red)"/>
+    <rect x="70" y="800" width="520" height="216" rx="14" fill="#e06c75" fill-opacity="0.10" stroke="#e06c75" stroke-width="2.5"/>
+    <text x="94" y="852" fill="#a0a0b8" font-size="28" font-weight="600">Caller receives</text>
+    <text x="500" y="910" text-anchor="middle" fill="#e06c75" font-size="64" font-weight="700">500</text>
+    <text x="94" y="944" fill="#e0e0e0" font-size="28" font-weight="600">Internal Server Error</text>
+    <text x="94" y="986" fill="#6e7a8a" font-size="26">no actionable information</text>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="690" y="570" width="520" height="170" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2"/>
+    <text x="714" y="622" fill="#e0e0e0" font-size="28" font-weight="600">Caught by IExceptionHandler</text>
+    <text x="714" y="666" fill="#a0a0b8" font-size="26">Maps controlled type to 400</text>
+    <text x="714" y="704" fill="#a0a0b8" font-size="26">Writes a ProblemDetails body</text>
+  </g>
+
+  <g class="step" data-step="5">
+    <line x1="950" y1="760" x2="950" y2="780" stroke="#98c379" stroke-width="3" marker-end="url(#arrow-green)"/>
+    <rect x="690" y="800" width="520" height="216" rx="14" fill="#98c379" fill-opacity="0.10" stroke="#98c379" stroke-width="2.5"/>
+    <text x="714" y="852" fill="#a0a0b8" font-size="28" font-weight="600">Caller receives</text>
+    <text x="1120" y="910" text-anchor="middle" fill="#98c379" font-size="64" font-weight="700">400</text>
+    <text x="714" y="944" fill="#e0e0e0" font-size="28" font-weight="600">Bad Request</text>
+    <text x="714" y="986" fill="#6e7a8a" font-size="26">safe ProblemDetails message</text>
+  </g>
+</svg>
+<script>
+  const totalSteps = 6;
+  const steps = [...document.querySelectorAll('.step')];
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+
+  function render() {
+    steps.forEach(step => step.classList.toggle('visible', Number(step.dataset.step) <= current));
+  }
+
+  function advance() {
+    current = Math.min(current + 1, totalSteps);
+    render();
+  }
+
+  function goBack() {
+    current = Math.max(current - 1, 0);
+    render();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      goBack();
+    } else {
+      advance();
+    }
+  });
+  document.addEventListener('click', advance);
+  render();
+</script>
+</body>
+</html>

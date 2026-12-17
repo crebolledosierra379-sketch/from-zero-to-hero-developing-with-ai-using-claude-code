@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="68" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Who can invoke a skill?</text>
+  <text x="640" y="114" text-anchor="middle" fill="#a0a0b8" font-size="28">Invocation and execution context are separate controls</text>
+
+  <rect x="40" y="178" width="373" height="650" rx="16" fill="#4fc1ff" fill-opacity="0.06" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="90" y="257" fill="#4fc1ff" font-size="32" font-weight="700">Defaults</text>
+  <text x="90" y="322" fill="#a0a0b8" font-size="26">Frontmatter</text>
+  <text x="90" y="364" fill="#e0e0e0" font-size="28" font-weight="600">no invocation</text>
+  <text x="90" y="403" fill="#e0e0e0" font-size="28" font-weight="600">override</text>
+  <text x="90" y="473" fill="#a0a0b8" font-size="26">User</text>
+  <text x="90" y="514" fill="#98c379" font-size="28" font-weight="700">Yes</text>
+  <text x="90" y="584" fill="#a0a0b8" font-size="26">Claude</text>
+  <text x="90" y="625" fill="#98c379" font-size="28" font-weight="700">Yes</text>
+  <text x="90" y="695" fill="#a0a0b8" font-size="26">Typical use</text>
+  <text x="90" y="737" fill="#e0e0e0" font-size="28">General reusable</text>
+  <text x="90" y="776" fill="#e0e0e0" font-size="28">skill</text>
+
+  <rect x="453" y="178" width="373" height="650" rx="16" fill="#e5c07b" fill-opacity="0.06" stroke="#e5c07b" stroke-width="2"/>
+  <text x="503" y="257" fill="#e5c07b" font-size="32" font-weight="700">Manual only</text>
+  <text x="503" y="322" fill="#a0a0b8" font-size="26">Frontmatter</text>
+  <text x="503" y="364" fill="#e0e0e0" font-size="28" font-weight="600">disable-model-</text>
+  <text x="503" y="403" fill="#e0e0e0" font-size="28" font-weight="600">invocation: true</text>
+  <text x="503" y="473" fill="#a0a0b8" font-size="26">User</text>
+  <text x="503" y="514" fill="#98c379" font-size="28" font-weight="700">Yes</text>
+  <text x="503" y="584" fill="#a0a0b8" font-size="26">Claude</text>
+  <text x="503" y="625" fill="#e06c75" font-size="28" font-weight="700">No</text>
+  <text x="503" y="695" fill="#a0a0b8" font-size="26">Typical use</text>
+  <text x="503" y="737" fill="#e0e0e0" font-size="28">/new-endpoint</text>
+  <text x="503" y="776" fill="#e0e0e0" font-size="28">deliberate actions</text>
+
+  <rect x="866" y="178" width="374" height="650" rx="16" fill="#c678dd" fill-opacity="0.06" stroke="#c678dd" stroke-width="2"/>
+  <text x="916" y="257" fill="#c678dd" font-size="32" font-weight="700">Model only</text>
+  <text x="916" y="322" fill="#a0a0b8" font-size="26">Frontmatter</text>
+  <text x="916" y="364" fill="#e0e0e0" font-size="28" font-weight="600">user-invocable:</text>
+  <text x="916" y="403" fill="#e0e0e0" font-size="28" font-weight="600">false</text>
+  <text x="916" y="473" fill="#a0a0b8" font-size="26">User</text>
+  <text x="916" y="514" fill="#e06c75" font-size="28" font-weight="700">No</text>
+  <text x="916" y="584" fill="#a0a0b8" font-size="26">Claude</text>
+  <text x="916" y="625" fill="#98c379" font-size="28" font-weight="700">Yes</text>
+  <text x="916" y="695" fill="#a0a0b8" font-size="26">Typical use</text>
+  <text x="916" y="737" fill="#e0e0e0" font-size="28">api-conventions</text>
+  <text x="916" y="776" fill="#e0e0e0" font-size="28">relevant conventions</text>
+
+  <rect x="40" y="900" width="1200" height="120" rx="16" fill="#e0e0e0" fill-opacity="0.04" stroke="#6e7a8a" stroke-width="2"/>
+  <text x="70" y="969" fill="#4fc1ff" font-size="28" font-weight="700">Shared:</text>
+  <text x="190" y="969" fill="#e0e0e0" font-size="28">store under .claude/skills/</text>
+  <line x1="620" y1="928" x2="620" y2="992" stroke="#6e7a8a" stroke-width="2"/>
+  <text x="650" y="969" fill="#c678dd" font-size="28" font-weight="700">Execution:</text>
+  <text x="805" y="969" fill="#e0e0e0" font-size="28">current context or fork</text>
+</svg>

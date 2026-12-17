@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Choose the hook handler for the job</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+    body { display: flex; justify-content: flex-end; align-items: center; }
+    svg { width: 66.6667%; height: 100%; display: block; }
+    .step { opacity: 0; transition: opacity 0.2s ease-out; }
+    .step.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="diagram-title">
+  <title id="diagram-title">Choose the hook handler for the job</title>
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="76" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Choose the hook handler for the job</text>
+
+  <g class="step" data-step="1" data-card="Command">
+    <rect x="40" y="149" width="373" height="356" rx="16" fill="#4fc1ff" fill-opacity="0.08" stroke="#4fc1ff" stroke-width="2.5"/>
+    <g data-content="Command">
+      <text x="68" y="212" fill="#4fc1ff" font-size="32" font-weight="700">Command</text>
+      <line x1="68" y1="236" x2="385" y2="236" stroke="#4fc1ff" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="68" y="276" fill="#e0e0e0" font-size="27">Runs a shell command</text>
+      <text x="68" y="311" fill="#e0e0e0" font-size="27" textLength="317" lengthAdjust="spacing">or executable in the current</text>
+      <text x="68" y="346" fill="#e0e0e0" font-size="27">Claude Code environment</text>
+      <text x="68" y="390" fill="#4fc1ff" font-size="26" font-weight="700">Best for</text>
+      <text x="68" y="430" fill="#a0a0b8" font-size="27">Deterministic rules</text>
+      <text x="68" y="470" fill="#a0a0b8" font-size="27">such as path checks</text>
+    </g>
+  </g>
+
+  <g class="step" data-step="2" data-card="HTTP">
+    <rect x="453" y="149" width="374" height="356" rx="16" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2.5"/>
+    <g data-content="HTTP">
+      <text x="481" y="212" fill="#98c379" font-size="32" font-weight="700">HTTP</text>
+      <line x1="481" y1="236" x2="799" y2="236" stroke="#98c379" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="481" y="282" fill="#e0e0e0" font-size="27">POST payload to an</text>
+      <text x="481" y="322" fill="#e0e0e0" font-size="27">endpoint, use response</text>
+      <text x="481" y="384" fill="#98c379" font-size="26" font-weight="700">Best for</text>
+      <text x="481" y="430" fill="#a0a0b8" font-size="27">Central audit or</text>
+      <text x="481" y="470" fill="#a0a0b8" font-size="27">policy services</text>
+    </g>
+  </g>
+
+  <g class="step" data-step="3" data-card="MCP tool">
+    <rect x="867" y="149" width="373" height="356" rx="16" fill="#c678dd" fill-opacity="0.08" stroke="#c678dd" stroke-width="2.5"/>
+    <g data-content="MCP tool">
+      <text x="895" y="212" fill="#c678dd" font-size="32" font-weight="700">MCP tool</text>
+      <line x1="895" y1="236" x2="1212" y2="236" stroke="#c678dd" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="895" y="282" fill="#e0e0e0" font-size="27">Call a configured</text>
+      <text x="895" y="322" fill="#e0e0e0" font-size="27">MCP tool</text>
+      <text x="895" y="384" fill="#c678dd" font-size="26" font-weight="700">Best for</text>
+      <text x="895" y="430" fill="#a0a0b8" font-size="27">Capability already on</text>
+      <text x="895" y="470" fill="#a0a0b8" font-size="27">a configured server</text>
+    </g>
+  </g>
+
+  <g class="step" data-step="4" data-card="Prompt">
+    <rect x="247" y="549" width="373" height="356" rx="16" fill="#e5c07b" fill-opacity="0.08" stroke="#e5c07b" stroke-width="2.5"/>
+    <g data-content="Prompt">
+      <text x="275" y="612" fill="#e5c07b" font-size="32" font-weight="700">Prompt</text>
+      <line x1="275" y1="636" x2="592" y2="636" stroke="#e5c07b" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="275" y="682" fill="#e0e0e0" font-size="27">One-shot model decision</text>
+      <text x="275" y="722" fill="#e0e0e0" font-size="27" textLength="317" lengthAdjust="spacing">for language understanding</text>
+      <text x="275" y="784" fill="#e5c07b" font-size="26" font-weight="700">Trade-offs</text>
+      <text x="275" y="830" fill="#a0a0b8" font-size="27">Latency, model usage,</text>
+      <text x="275" y="870" fill="#a0a0b8" font-size="27">and nondeterminism</text>
+    </g>
+  </g>
+
+  <g class="step" data-step="5" data-card="Agent">
+    <rect x="660" y="549" width="373" height="356" rx="16" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2.5"/>
+    <g data-content="Agent">
+      <text x="688" y="612" fill="#e06c75" font-size="32" font-weight="700">Agent</text>
+      <line x1="688" y1="636" x2="1005" y2="636" stroke="#e06c75" stroke-opacity="0.45" stroke-width="2"/>
+      <text x="688" y="682" fill="#e0e0e0" font-size="27">Tools plus multiple turns</text>
+      <text x="688" y="722" fill="#e0e0e0" font-size="27">for involved checks</text>
+      <text x="688" y="784" fill="#e06c75" font-size="26" font-weight="700">Experimental</text>
+      <text x="688" y="830" fill="#a0a0b8" font-size="27">Latency, model usage,</text>
+      <text x="688" y="870" fill="#a0a0b8" font-size="27">and nondeterminism</text>
+    </g>
+  </g>
+</svg>
+<script>
+  const totalSteps = 5;
+  let current = 0;
+
+  function render() {
+    document.querySelectorAll('.step').forEach(function(el) {
+      const step = parseInt(el.getAttribute('data-step'), 10);
+      if (step <= current) el.classList.add('visible');
+      else el.classList.remove('visible');
+    });
+  }
+
+  function advance() {
+    if (current < totalSteps) {
+      current++;
+      render();
+    }
+  }
+
+  function goBack() {
+    if (current > 0) {
+      current--;
+      render();
+    }
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  const stepParam = params.get('step');
+  if (stepParam === 'all') {
+    current = totalSteps;
+  } else if (stepParam !== null) {
+    const requestedStep = parseInt(stepParam, 10);
+    if (!isNaN(requestedStep)) {
+      current = Math.max(0, Math.min(totalSteps, requestedStep));
+    }
+  }
+
+  render();
+
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'ArrowLeft' || event.key === 'Backspace') goBack();
+    else advance();
+  });
+  document.addEventListener('click', advance);
+</script>
+</body>
+</html>

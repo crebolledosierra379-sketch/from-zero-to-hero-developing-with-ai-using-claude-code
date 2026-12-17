@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-gold" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#e5c07b"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="80" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">What Is Claude Code?</text>
+  <text x="640" y="124" text-anchor="middle" fill="#6e7a8a" font-size="26">Three surfaces covered in this course (CLI - VS Code - Desktop)</text>
+
+  <g>
+    <rect x="60" y="200" width="380" height="660" rx="18" fill="#6e7a8a" fill-opacity="0.07" stroke="#6e7a8a" stroke-width="2"/>
+    <path d="M76,200 h348 a16,16 0 0 1 16,16 v60 h-380 v-60 a16,16 0 0 1 16,-16 z" fill="#6e7a8a" fill-opacity="0.12"/>
+    <text x="250" y="250" text-anchor="middle" fill="#a0a0b8" font-size="30" font-weight="700">Autocomplete</text>
+    <text x="250" y="318" text-anchor="middle" fill="#6e7a8a" font-size="26">Suggest the next token</text>
+
+    <text x="100" y="400" fill="#e0e0e0" font-size="28" font-weight="600">You drive</text>
+    <text x="100" y="446" fill="#a0a0b8" font-size="26">Inline ghost text</text>
+    <text x="100" y="486" fill="#a0a0b8" font-size="26">Single line or block</text>
+    <text x="100" y="526" fill="#a0a0b8" font-size="26">No conversation</text>
+
+    <text x="100" y="620" fill="#e0e0e0" font-size="28" font-weight="600">Scope</text>
+    <text x="100" y="666" fill="#a0a0b8" font-size="26">Current file</text>
+    <text x="100" y="706" fill="#a0a0b8" font-size="26">Open tabs</text>
+
+    <text x="250" y="820" text-anchor="middle" fill="#6e7a8a" font-size="26">Fast and narrow</text>
+  </g>
+
+  <g>
+    <rect x="450" y="200" width="380" height="660" rx="18" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/>
+    <path d="M466,200 h348 a16,16 0 0 1 16,16 v60 h-380 v-60 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.12"/>
+    <text x="640" y="250" text-anchor="middle" fill="#4fc1ff" font-size="30" font-weight="700">Chat Assistant</text>
+    <text x="640" y="318" text-anchor="middle" fill="#6e7a8a" font-size="26">Ask, then apply</text>
+
+    <text x="490" y="400" fill="#e0e0e0" font-size="28" font-weight="600">You drive</text>
+    <text x="490" y="446" fill="#a0a0b8" font-size="26">Q and A in a panel</text>
+    <text x="490" y="486" fill="#a0a0b8" font-size="26">Suggests edits</text>
+    <text x="490" y="526" fill="#a0a0b8" font-size="26">You apply changes</text>
+
+    <text x="490" y="620" fill="#e0e0e0" font-size="28" font-weight="600">Scope</text>
+    <text x="490" y="666" fill="#a0a0b8" font-size="26">Selection or file</text>
+    <text x="490" y="706" fill="#a0a0b8" font-size="26">Some workspace</text>
+
+    <text x="640" y="820" text-anchor="middle" fill="#4fc1ff" font-size="26">Conversational</text>
+  </g>
+
+  <g>
+    <rect x="840" y="200" width="380" height="660" rx="18" fill="#98c379" fill-opacity="0.07" stroke="#98c379" stroke-width="2.5"/>
+    <path d="M856,200 h348 a16,16 0 0 1 16,16 v60 h-380 v-60 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.15"/>
+    <text x="1030" y="250" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">Agentic (Claude Code)</text>
+    <text x="1030" y="318" text-anchor="middle" fill="#6e7a8a" font-size="26">Plan, act, verify</text>
+
+    <text x="880" y="400" fill="#e0e0e0" font-size="28" font-weight="600">It drives</text>
+    <text x="880" y="446" fill="#a0a0b8" font-size="26">Reads the repo</text>
+    <text x="880" y="486" fill="#a0a0b8" font-size="26">Runs commands</text>
+    <text x="880" y="526" fill="#a0a0b8" font-size="26">Edits many files</text>
+
+    <text x="880" y="620" fill="#e0e0e0" font-size="28" font-weight="600">Scope</text>
+    <text x="880" y="666" fill="#a0a0b8" font-size="26">Whole codebase</text>
+    <text x="880" y="706" fill="#a0a0b8" font-size="26">Tools, git, tests</text>
+
+    <text x="1030" y="820" text-anchor="middle" fill="#98c379" font-size="26">You stay in control</text>
+  </g>
+
+  <line x1="120" y1="930" x2="1160" y2="930" stroke="#e5c07b" stroke-width="3" marker-end="url(#arrow-gold)"/>
+  <text x="640" y="990" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="600">More autonomy, more context, more capability</text>
+</svg>

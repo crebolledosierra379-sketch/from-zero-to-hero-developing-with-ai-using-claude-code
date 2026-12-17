@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Context Window and Session Hygiene</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+    body { display: flex; justify-content: flex-end; align-items: center; }
+    svg { width: 66.6667%; height: 100%; display: block; }
+    .step { opacity: 0; transition: opacity 0.2s ease-out; }
+    .step.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="80" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Context Window and Session Hygiene</text>
+  <text x="640" y="124" text-anchor="middle" fill="#6e7a8a" font-size="26">more history leaves less room for focused work</text>
+
+  <g class="step" data-step="1">
+    <rect x="40" y="160" width="1200" height="120" rx="16" fill="#98c379" fill-opacity="0.06" stroke="#98c379" stroke-width="2"/>
+    <text x="72" y="210" fill="#98c379" font-size="28" font-weight="700">Focused task</text>
+    <text x="72" y="248" fill="#a0a0b8" font-size="26">high signal</text>
+    <rect x="390" y="198" width="500" height="44" rx="14" fill="#2b3042" stroke="#3a4060" stroke-width="2"/>
+    <rect x="390" y="198" width="150" height="44" rx="14" fill="#98c379" fill-opacity="0.7"/>
+    <text x="415" y="229" fill="#1e1e2e" font-size="26" font-weight="700">task</text>
+    <text x="930" y="229" fill="#98c379" font-size="28" font-weight="700">Plenty of room</text>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="40" y="320" width="1200" height="120" rx="16" fill="#e5c07b" fill-opacity="0.06" stroke="#e5c07b" stroke-width="2"/>
+    <text x="72" y="370" fill="#e5c07b" font-size="28" font-weight="700">Session grows</text>
+    <text x="72" y="408" fill="#a0a0b8" font-size="26">history accumulates</text>
+    <rect x="390" y="358" width="500" height="44" rx="14" fill="#2b3042" stroke="#3a4060" stroke-width="2"/>
+    <rect x="390" y="358" width="290" height="44" rx="14" fill="#e5c07b" fill-opacity="0.7"/>
+    <text x="415" y="389" fill="#1e1e2e" font-size="26" font-weight="700">plans, edits, tests</text>
+    <text x="930" y="389" fill="#e5c07b" font-size="28" font-weight="700">More to carry</text>
+  </g>
+
+  <g class="step" data-step="3">
+    <rect x="40" y="480" width="1200" height="120" rx="16" fill="#c678dd" fill-opacity="0.06" stroke="#c678dd" stroke-width="2"/>
+    <text x="72" y="530" fill="#c678dd" font-size="28" font-weight="700">Older detail competes</text>
+    <text x="72" y="568" fill="#a0a0b8" font-size="26">relevance gets diluted</text>
+    <rect x="390" y="518" width="500" height="44" rx="14" fill="#2b3042" stroke="#3a4060" stroke-width="2"/>
+    <rect x="390" y="518" width="390" height="44" rx="14" fill="#c678dd" fill-opacity="0.7"/>
+    <rect x="390" y="518" width="145" height="44" rx="14" fill="#1e1e2e" fill-opacity="0.55"/>
+    <text x="555" y="549" fill="#1e1e2e" font-size="26" font-weight="700">mixed history</text>
+    <text x="930" y="549" fill="#c678dd" font-size="28" font-weight="700">More noise</text>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="40" y="640" width="1200" height="120" rx="16" fill="#e06c75" fill-opacity="0.06" stroke="#e06c75" stroke-width="2"/>
+    <text x="72" y="690" fill="#e06c75" font-size="28" font-weight="700">Near the limit</text>
+    <text x="72" y="728" fill="#a0a0b8" font-size="26">focused work gets harder</text>
+    <rect x="390" y="678" width="500" height="44" rx="14" fill="#2b3042" stroke="#3a4060" stroke-width="2"/>
+    <rect x="390" y="678" width="460" height="44" rx="14" fill="#e06c75" fill-opacity="0.75"/>
+    <text x="415" y="709" fill="#1e1e2e" font-size="26" font-weight="700">context almost full</text>
+    <text x="930" y="692" fill="#e06c75" font-size="28" font-weight="700">Drift becomes</text>
+    <text x="930" y="728" fill="#e06c75" font-size="28" font-weight="700">more likely</text>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="40" y="800" width="373" height="240" rx="16" fill="#98c379" fill-opacity="0.07" stroke="#98c379" stroke-width="2.2"/>
+    <path d="M56,800 h341 a16,16 0 0 1 16,16 v58 h-373 v-58 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+    <text x="226.5" y="854" text-anchor="middle" fill="#98c379" font-size="32" font-weight="700">/compact</text>
+    <text x="226.5" y="926" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Keep useful history</text>
+    <text x="226.5" y="970" text-anchor="middle" fill="#a0a0b8" font-size="26">compress this session</text>
+    <text x="226.5" y="1010" text-anchor="middle" fill="#6e7a8a" font-size="26">when the work continues</text>
+  </g>
+
+  <g class="step" data-step="6">
+    <rect x="453" y="800" width="374" height="240" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2.2"/>
+    <path d="M469,800 h342 a16,16 0 0 1 16,16 v58 h-374 v-58 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.14"/>
+    <text x="640" y="854" text-anchor="middle" fill="#e5c07b" font-size="32" font-weight="700">/clear</text>
+    <text x="640" y="926" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Start empty</text>
+    <text x="640" y="970" text-anchor="middle" fill="#a0a0b8" font-size="26">leave this context behind</text>
+    <text x="640" y="1010" text-anchor="middle" fill="#6e7a8a" font-size="26">for unrelated work</text>
+  </g>
+
+  <g class="step" data-step="7">
+    <rect x="867" y="800" width="373" height="240" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2.2"/>
+    <path d="M883,800 h341 a16,16 0 0 1 16,16 v58 h-373 v-58 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.14"/>
+    <text x="1053.5" y="854" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">/resume</text>
+    <text x="1053.5" y="926" text-anchor="middle" fill="#e0e0e0" font-size="28" font-weight="600">Return later</text>
+    <text x="1053.5" y="970" text-anchor="middle" fill="#a0a0b8" font-size="26">reopen a saved session</text>
+    <text x="1053.5" y="1010" text-anchor="middle" fill="#6e7a8a" font-size="26">when its context matters</text>
+  </g>
+</svg>
+<script>
+  const totalSteps = 7;
+  const steps = [...document.querySelectorAll('.step')];
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+
+  function render() {
+    steps.forEach((step, index) => step.classList.toggle('visible', index < current));
+  }
+
+  function advance() {
+    current = Math.min(current + 1, totalSteps);
+    render();
+  }
+
+  function goBack() {
+    current = Math.max(current - 1, 0);
+    render();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      goBack();
+    } else {
+      advance();
+    }
+  });
+  document.addEventListener('click', advance);
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1280" height="1080" fill="#1e1e2e"/>
+<text x="640" y="76" text-anchor="middle" fill="#e0e0e0" font-size="40" font-weight="700">Subagents and Agent View solve different problems</text>
+<text x="640" y="116" text-anchor="middle" fill="#a0a0b8" font-size="27">Who coordinates, and when you can step in</text>
+<rect x="40" y="160" width="580" height="492" rx="18" fill="#262640" stroke="#4fc1ff" stroke-width="3"/>
+<text x="330" y="208" text-anchor="middle" fill="#4fc1ff" font-size="32" font-weight="700">Subagents</text>
+<text x="330" y="246" text-anchor="middle" fill="#a0a0b8" font-size="26">Inside one conversation</text>
+<text x="64" y="302" fill="#a0a0b8" font-size="26" font-weight="600">Coordinator</text>
+<text x="64" y="339" fill="#e0e0e0" font-size="28">Claude (main session)</text>
+<text x="64" y="396" fill="#a0a0b8" font-size="26" font-weight="600">Workers</text>
+<text x="64" y="433" fill="#e0e0e0" font-size="28">Delegated subagents</text>
+<text x="64" y="490" fill="#a0a0b8" font-size="26" font-weight="600">Communication</text>
+<text x="64" y="527" fill="#e0e0e0" font-size="28">Summary to caller</text>
+<text x="64" y="584" fill="#a0a0b8" font-size="26" font-weight="600">Isolation</text>
+<text x="64" y="621" fill="#e0e0e0" font-size="28">Optional worktree</text>
+<rect x="660" y="160" width="580" height="492" rx="18" fill="#262640" stroke="#c678dd" stroke-width="3"/>
+<text x="950" y="208" text-anchor="middle" fill="#c678dd" font-size="32" font-weight="700">Agent View</text>
+<text x="950" y="246" text-anchor="middle" fill="#a0a0b8" font-size="26">Research preview</text>
+<text x="684" y="302" fill="#a0a0b8" font-size="26" font-weight="600">Coordinator</text>
+<text x="684" y="339" fill="#e0e0e0" font-size="28">You</text>
+<text x="684" y="396" fill="#a0a0b8" font-size="26" font-weight="600">Workers</text>
+<text x="684" y="433" fill="#e0e0e0" font-size="28">Full background sessions</text>
+<text x="684" y="490" fill="#a0a0b8" font-size="26" font-weight="600">Communication</text>
+<text x="684" y="527" fill="#e0e0e0" font-size="28">Attach, reply, detach</text>
+<text x="684" y="584" fill="#a0a0b8" font-size="26" font-weight="600">Isolation</text>
+<text x="684" y="621" fill="#e0e0e0" font-size="28">Worktree before first edit</text>
+<rect x="40" y="700" width="1200" height="64" rx="32" fill="#2a2a3d"/>
+<text x="640" y="740" text-anchor="middle" fill="#98c379" font-size="27" font-weight="600">Use Agent View when you want to step into a running session</text>
+</svg>

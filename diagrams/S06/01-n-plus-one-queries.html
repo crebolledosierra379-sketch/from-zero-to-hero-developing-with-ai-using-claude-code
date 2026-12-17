@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>The N+1 Query Problem</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #1e1e2e; }
+    body { display: flex; justify-content: flex-end; align-items: center; }
+    svg { width: 66.6667%; height: 100%; display: block; }
+    .step { opacity: 0; transition: opacity 0.2s ease-out; }
+    .step.visible { opacity: 1; }
+  </style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="80" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">The N+1 Query Problem</text>
+  <text x="640" y="124" text-anchor="middle" fill="#6e7a8a" font-size="26">loading one page of 20 orders with related data</text>
+
+  <rect x="220" y="150" width="840" height="120" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/>
+  <text x="640" y="200" text-anchor="middle" fill="#4fc1ff" font-size="28" font-weight="700">GET /api/orders: page of 20 orders</text>
+  <g class="step" data-step="6">
+    <text x="640" y="242" text-anchor="middle" fill="#e5c07b" font-size="28" font-weight="600">22 commands become 2, verified by an interceptor test</text>
+  </g>
+
+  <rect x="40" y="310" width="580" height="730" rx="16" fill="#e06c75" fill-opacity="0.05" stroke="#e06c75" stroke-width="2"/>
+  <path d="M56,310 h548 a16,16 0 0 1 16,16 v58 h-580 v-58 a16,16 0 0 1 16,-16 z" fill="#e06c75" fill-opacity="0.14"/>
+  <text x="330" y="362" text-anchor="middle" fill="#e06c75" font-size="30" font-weight="700">Before: N+1 pattern</text>
+
+  <rect x="660" y="310" width="580" height="730" rx="16" fill="#98c379" fill-opacity="0.05" stroke="#98c379" stroke-width="2"/>
+  <path d="M676,310 h548 a16,16 0 0 1 16,16 v58 h-580 v-58 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.14"/>
+  <text x="950" y="362" text-anchor="middle" fill="#98c379" font-size="30" font-weight="700">After: eager loading</text>
+
+  <g class="step" data-step="1">
+    <rect x="70" y="410" width="520" height="150" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2"/>
+    <text x="94" y="462" fill="#e0e0e0" font-size="28" font-weight="600">Count and fetch page</text>
+    <rect x="418" y="434" width="148" height="52" rx="14" fill="#e06c75" fill-opacity="0.20" stroke="#e06c75" stroke-width="1.5"/>
+    <text x="492" y="469" text-anchor="middle" fill="#e06c75" font-size="26" font-weight="700">+2 queries</text>
+    <text x="94" y="520" fill="#a0a0b8" font-size="26">Count plus page query</text>
+  </g>
+
+  <g class="step" data-step="2">
+    <rect x="70" y="600" width="520" height="170" rx="14" fill="#e06c75" fill-opacity="0.08" stroke="#e06c75" stroke-width="2"/>
+    <text x="94" y="652" fill="#e0e0e0" font-size="28" font-weight="600">Per-order refetch loop</text>
+    <rect x="418" y="624" width="148" height="52" rx="14" fill="#e06c75" fill-opacity="0.20" stroke="#e06c75" stroke-width="1.5"/>
+    <text x="492" y="659" text-anchor="middle" fill="#e06c75" font-size="26" font-weight="700">+20 queries</text>
+    <text x="94" y="700" fill="#a0a0b8" font-size="26">For each order:</text>
+    <text x="94" y="738" fill="#a0a0b8" font-size="26">GetByIdAsync(order.Id)</text>
+  </g>
+
+  <g class="step" data-step="3">
+    <rect x="70" y="810" width="520" height="200" rx="14" fill="#e06c75" fill-opacity="0.10" stroke="#e06c75" stroke-width="2.5"/>
+    <text x="94" y="882" fill="#a0a0b8" font-size="28" font-weight="600">Total round-trips</text>
+    <text x="94" y="928" fill="#6e7a8a" font-size="26">queries per request</text>
+    <text x="500" y="950" text-anchor="middle" fill="#e06c75" font-size="92" font-weight="700">22</text>
+  </g>
+
+  <g class="step" data-step="4">
+    <rect x="690" y="410" width="520" height="360" rx="14" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2"/>
+    <text x="714" y="462" fill="#e0e0e0" font-size="28" font-weight="600">Count plus eager-loaded page</text>
+    <text x="714" y="520" fill="#a0a0b8" font-size="26">One count query</text>
+    <text x="714" y="562" fill="#a0a0b8" font-size="26">One page query with:</text>
+    <text x="714" y="608" fill="#a0a0b8" font-size="26">.Include(Customer)</text>
+    <text x="714" y="646" fill="#a0a0b8" font-size="26">.Include(Lines)</text>
+    <text x="714" y="684" fill="#a0a0b8" font-size="26">.ThenInclude(Product)</text>
+    <rect x="1020" y="694" width="166" height="52" rx="14" fill="#98c379" fill-opacity="0.20" stroke="#98c379" stroke-width="1.5"/>
+    <text x="1103" y="729" text-anchor="middle" fill="#98c379" font-size="26" font-weight="700">+2 queries</text>
+  </g>
+
+  <g class="step" data-step="5">
+    <rect x="690" y="810" width="520" height="200" rx="14" fill="#98c379" fill-opacity="0.10" stroke="#98c379" stroke-width="2.5"/>
+    <text x="714" y="882" fill="#a0a0b8" font-size="28" font-weight="600">Total round-trips</text>
+    <text x="714" y="928" fill="#6e7a8a" font-size="26">commands per request</text>
+    <text x="1120" y="950" text-anchor="middle" fill="#98c379" font-size="92" font-weight="700">2</text>
+  </g>
+</svg>
+<script>
+  const totalSteps = 6;
+  const steps = [...document.querySelectorAll('.step')];
+  const requestedStep = new URLSearchParams(window.location.search).get('step');
+  let current = requestedStep === 'all'
+    ? totalSteps
+    : Math.min(Math.max(Number.parseInt(requestedStep ?? '0', 10) || 0, 0), totalSteps);
+
+  function render() {
+    steps.forEach(step => step.classList.toggle('visible', Number(step.dataset.step) <= current));
+  }
+
+  function advance() {
+    current = Math.min(current + 1, totalSteps);
+    render();
+  }
+
+  function goBack() {
+    current = Math.max(current - 1, 0);
+    render();
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowLeft' || e.key === 'Backspace') {
+      goBack();
+    } else {
+      advance();
+    }
+  });
+  document.addEventListener('click', advance);
+  render();
+</script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow-purple" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#c678dd"/>
+    </marker>
+  </defs>
+
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+
+  <text x="640" y="80" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Three Surfaces, One Engine</text>
+  <text x="640" y="124" text-anchor="middle" fill="#6e7a8a" font-size="26">Same Claude Code agent, three places to use it</text>
+
+  <!-- Surfaces row -->
+  <g>
+    <rect x="60" y="190" width="370" height="240" rx="16" fill="#4fc1ff" fill-opacity="0.07" stroke="#4fc1ff" stroke-width="2"/>
+    <path d="M76,190 h338 a16,16 0 0 1 16,16 v40 h-370 v-40 a16,16 0 0 1 16,-16 z" fill="#4fc1ff" fill-opacity="0.12"/>
+    <text x="245" y="232" text-anchor="middle" fill="#4fc1ff" font-size="30" font-weight="700">Terminal CLI</text>
+    <text x="245" y="298" text-anchor="middle" fill="#e0e0e0" font-size="26">claude</text>
+    <text x="245" y="344" text-anchor="middle" fill="#a0a0b8" font-size="26">Scripts · servers · CI</text>
+    <text x="245" y="390" text-anchor="middle" fill="#a0a0b8" font-size="26">Anywhere a shell runs</text>
+  </g>
+
+  <g>
+    <rect x="455" y="190" width="370" height="240" rx="16" fill="#e5c07b" fill-opacity="0.07" stroke="#e5c07b" stroke-width="2"/>
+    <path d="M471,190 h338 a16,16 0 0 1 16,16 v40 h-370 v-40 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.12"/>
+    <text x="640" y="232" text-anchor="middle" fill="#e5c07b" font-size="30" font-weight="700">VS Code Extension</text>
+    <text x="640" y="298" text-anchor="middle" fill="#e0e0e0" font-size="26">Inside your editor</text>
+    <text x="640" y="344" text-anchor="middle" fill="#a0a0b8" font-size="26">Inline diffs · selections</text>
+    <text x="640" y="390" text-anchor="middle" fill="#a0a0b8" font-size="26">Workspace context</text>
+  </g>
+
+  <g>
+    <rect x="850" y="190" width="370" height="240" rx="16" fill="#c678dd" fill-opacity="0.07" stroke="#c678dd" stroke-width="2"/>
+    <path d="M866,190 h338 a16,16 0 0 1 16,16 v40 h-370 v-40 a16,16 0 0 1 16,-16 z" fill="#c678dd" fill-opacity="0.12"/>
+    <text x="1035" y="232" text-anchor="middle" fill="#c678dd" font-size="30" font-weight="700">Claude Desktop</text>
+    <text x="1035" y="298" text-anchor="middle" fill="#e0e0e0" font-size="26">Standalone app</text>
+    <text x="1035" y="344" text-anchor="middle" fill="#a0a0b8" font-size="26">Multi-project view</text>
+    <text x="1035" y="390" text-anchor="middle" fill="#a0a0b8" font-size="26">Off-editor sessions</text>
+  </g>
+
+  <!-- Arrows down to engine -->
+  <line x1="245" y1="430" x2="500" y2="555" stroke="#c678dd" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <line x1="640" y1="430" x2="640" y2="555" stroke="#c678dd" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+  <line x1="1035" y1="430" x2="780" y2="555" stroke="#c678dd" stroke-width="2.5" marker-end="url(#arrow-purple)"/>
+
+  <!-- Engine -->
+  <g>
+    <rect x="240" y="570" width="800" height="220" rx="18" fill="#98c379" fill-opacity="0.08" stroke="#98c379" stroke-width="2.5"/>
+    <path d="M256,570 h768 a16,16 0 0 1 16,16 v44 h-800 v-44 a16,16 0 0 1 16,-16 z" fill="#98c379" fill-opacity="0.15"/>
+    <text x="640" y="616" text-anchor="middle" fill="#98c379" font-size="34" font-weight="700">Claude Code Agent</text>
+    <text x="640" y="682" text-anchor="middle" fill="#e0e0e0" font-size="28">Same model · same tools · same loop</text>
+    <text x="640" y="730" text-anchor="middle" fill="#a0a0b8" font-size="26">Plan · read · edit · run · verify</text>
+    <text x="640" y="770" text-anchor="middle" fill="#a0a0b8" font-size="26">Permissions you control</text>
+  </g>
+
+  <!-- Shared config -->
+  <g>
+    <rect x="60" y="850" width="1160" height="180" rx="16" fill="#e5c07b" fill-opacity="0.06" stroke="#e5c07b" stroke-width="1.5"/>
+    <path d="M76,850 h1128 a16,16 0 0 1 16,16 v34 h-1160 v-34 a16,16 0 0 1 16,-16 z" fill="#e5c07b" fill-opacity="0.12"/>
+    <text x="640" y="886" text-anchor="middle" fill="#e5c07b" font-size="30" font-weight="700">Shared configuration</text>
+
+    <g>
+      <rect x="100" y="930" width="240" height="70" rx="12" fill="#1e1e2e" stroke="#e5c07b" stroke-width="1.5"/>
+      <text x="220" y="976" text-anchor="middle" fill="#e0e0e0" font-size="26">CLAUDE.md</text>
+    </g>
+    <g>
+      <rect x="370" y="930" width="240" height="70" rx="12" fill="#1e1e2e" stroke="#e5c07b" stroke-width="1.5"/>
+      <text x="490" y="976" text-anchor="middle" fill="#e0e0e0" font-size="26">Settings &amp; auth</text>
+    </g>
+    <g>
+      <rect x="640" y="930" width="240" height="70" rx="12" fill="#1e1e2e" stroke="#e5c07b" stroke-width="1.5"/>
+      <text x="760" y="976" text-anchor="middle" fill="#e0e0e0" font-size="26">Skills · plugins</text>
+    </g>
+    <g>
+      <rect x="910" y="930" width="240" height="70" rx="12" fill="#1e1e2e" stroke="#e5c07b" stroke-width="1.5"/>
+      <text x="1030" y="976" text-anchor="middle" fill="#e0e0e0" font-size="26">MCP servers</text>
+    </g>
+  </g>
+</svg>

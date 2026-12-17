@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><title>Configuration scopes</title><style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:100%;height:100%;overflow:hidden;background:#1e1e2e}body{display:flex;justify-content:flex-end;align-items:center}svg{width:66.6667%;height:100%;display:block}.step{opacity:0;transition:opacity .2s ease-out}.step.visible{opacity:1}</style></head><body>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 1080" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1280" height="1080" fill="#1e1e2e"/>
+  <text x="640" y="62" text-anchor="middle" fill="#e0e0e0" font-size="42" font-weight="700">Configuration scopes</text>
+  <text x="640" y="106" text-anchor="middle" fill="#6e7a8a" font-size="26">normal settings use priority, permission rules merge</text>
+  <g class="step" data-step="1"><rect x="90" y="150" width="1100" height="132" rx="16" fill="#e06c75" fill-opacity=".07" stroke="#e06c75" stroke-width="2"/><text x="125" y="206" fill="#e06c75" font-size="29" font-weight="700">1. Managed</text><text x="125" y="250" fill="#e0e0e0" font-size="27">server policy, registry, plist, or managed-settings.json</text><text x="950" y="228" text-anchor="middle" fill="#a0a0b8" font-size="26">highest priority, deployed by IT</text></g>
+  <g class="step" data-step="2"><rect x="90" y="322" width="1100" height="132" rx="16" fill="#c678dd" fill-opacity=".07" stroke="#c678dd" stroke-width="2"/><text x="125" y="378" fill="#c678dd" font-size="29" font-weight="700">2. User</text><text x="125" y="422" fill="#e0e0e0" font-size="27">~/.claude/settings.json</text><text x="950" y="400" text-anchor="middle" fill="#a0a0b8" font-size="26">personal, every project</text></g>
+  <g class="step" data-step="3"><rect x="90" y="494" width="1100" height="132" rx="16" fill="#98c379" fill-opacity=".07" stroke="#98c379" stroke-width="2"/><text x="125" y="550" fill="#98c379" font-size="29" font-weight="700">3. Project</text><text x="125" y="594" fill="#e0e0e0" font-size="27">.claude/settings.json</text><text x="950" y="572" text-anchor="middle" fill="#a0a0b8" font-size="26">team shared, committed</text></g>
+  <g class="step" data-step="4"><rect x="90" y="666" width="1100" height="132" rx="16" fill="#e5c07b" fill-opacity=".07" stroke="#e5c07b" stroke-width="2"/><text x="125" y="722" fill="#e5c07b" font-size="29" font-weight="700">4. Local</text><text x="125" y="766" fill="#e0e0e0" font-size="27">.claude/settings.local.json</text><text x="950" y="744" text-anchor="middle" fill="#a0a0b8" font-size="26">personal to this repo, gitignored</text></g>
+  <g class="step" data-step="5"><rect x="90" y="838" width="530" height="202" rx="16" fill="#4fc1ff" fill-opacity=".07" stroke="#4fc1ff" stroke-width="2"/><text x="114" y="893" fill="#4fc1ff" font-size="28" font-weight="700">Normal setting priority</text><text x="114" y="933" fill="#e0e0e0" font-size="26">Managed, CLI, Local,</text><text x="114" y="969" fill="#e0e0e0" font-size="26">Project, User</text><text x="114" y="1009" fill="#a0a0b8" font-size="26">first defined scope wins</text></g>
+  <g class="step" data-step="6"><rect x="660" y="838" width="530" height="202" rx="16" fill="#e5c07b" fill-opacity=".07" stroke="#e5c07b" stroke-width="2"/><text x="684" y="893" fill="#e5c07b" font-size="28" font-weight="700">Permission rule priority</text><text x="684" y="933" fill="#e0e0e0" font-size="27">Deny, Ask, Allow</text><text x="684" y="1009" fill="#a0a0b8" font-size="26">rules merge across scopes</text></g>
+</svg>
+<script>
+const totalSteps=6;
+let current=0;
+function render(){document.querySelectorAll('.step').forEach(function(el){const n=parseInt(el.getAttribute('data-step'),10);if(n<=current)el.classList.add('visible');else el.classList.remove('visible')})}
+function advance(){if(current>=totalSteps)return;current++;render()}
+function goBack(){if(current<=0)return;current--;render()}
+const params=new URLSearchParams(window.location.search);
+const stepParam=params.get('step');
+if(stepParam==='all'){current=totalSteps}
+else if(stepParam!==null){const n=parseInt(stepParam,10);if(!isNaN(n))current=Math.max(0,Math.min(totalSteps,n))}
+render();
+document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'||e.key==='Backspace')goBack();else advance()});
+document.addEventListener('click',advance);
+</script>
+</body></html>
