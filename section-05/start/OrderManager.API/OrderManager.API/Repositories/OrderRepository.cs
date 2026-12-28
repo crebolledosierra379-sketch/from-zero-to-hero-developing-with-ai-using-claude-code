@@ -24,35 +24,32 @@ public class OrderRepository : IOrderRepository
         _db = db;
     }
 
-    // NOTE: intentional N+1 — does not Include Customer or Lines.
-    // Section 6 will fix this.
-    public Task<List<Order>> GetAllAsync() => _db.Orders.ToListAsync();
+    // Single place that defines which navigations Map needs. There is no lazy loading,
+    // so every read path must go through here.
+    private IQueryable<Order> OrdersWithDetails() =>
+        _db.Orders
+            .Include(o => o.Customer)
+            .Include(o => o.Lines)
+                .ThenInclude(l => l.Product);
+
+    public Task<List<Order>> GetAllAsync() => OrdersWithDetails().ToListAsync();
 
     public Task<int> CountAsync() => _db.Orders.CountAsync();
 
     public Task<List<Order>> GetPagedAsync(int skip, int take) =>
-        _db.Orders
-            .Include(o => o.Customer)
-            .Include(o => o.Lines)
-                .ThenInclude(l => l.Product)
+        OrdersWithDetails()
             .OrderByDescending(o => o.CreatedAt)
             .Skip(skip)
             .Take(take)
             .ToListAsync();
 
     public Task<Order?> GetByIdAsync(int id) =>
-        _db.Orders
-            .Include(o => o.Customer)
-            .Include(o => o.Lines)
-                .ThenInclude(l => l.Product)
+        OrdersWithDetails()
             .FirstOrDefaultAsync(o => o.Id == id);
 
     public Task<List<Order>> GetByCustomerIdAsync(int customerId) =>
-        _db.Orders
+        OrdersWithDetails()
             .Where(o => o.CustomerId == customerId)
-            .Include(o => o.Customer)
-            .Include(o => o.Lines)
-                .ThenInclude(l => l.Product)
             .OrderByDescending(o => o.CreatedAt)
             .ToListAsync();
 
