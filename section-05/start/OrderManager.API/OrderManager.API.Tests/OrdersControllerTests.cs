@@ -73,7 +73,25 @@ public class OrdersControllerTests
         var problem = Assert.IsType<ProblemDetails>(objectResult.Value);
         Assert.Equal(StatusCodes.Status400BadRequest, objectResult.StatusCode);
         Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
-        Assert.Equal("An order must contain at least one line.", problem.Detail);
+        Assert.Equal(OrderValidationException.EmptyLinesMessage, problem.Detail);
+        Assert.False(service.CreateCalled);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-3)]
+    public async Task Create_WithNonPositiveQuantity_Returns400ProblemDetails(int quantity)
+    {
+        var service = new RecordingOrderService();
+        var controller = CreateController(service);
+
+        var result = await controller.Create(new CreateOrderDto(1, new List<CreateOrderLineDto> { new(1, 1), new(2, quantity) }));
+
+        var objectResult = Assert.IsType<ObjectResult>(result.Result);
+        var problem = Assert.IsType<ProblemDetails>(objectResult.Value);
+        Assert.Equal(StatusCodes.Status400BadRequest, objectResult.StatusCode);
+        Assert.Equal(StatusCodes.Status400BadRequest, problem.Status);
+        Assert.Equal(OrderValidationException.NonPositiveQuantityMessage, problem.Detail);
         Assert.False(service.CreateCalled);
     }
 

@@ -90,14 +90,19 @@ public class OrderService : IOrderService
     {
         if (request.Lines is null || request.Lines.Count == 0)
         {
-            throw new ArgumentException("An order must contain at least one line.", nameof(request));
+            throw new OrderValidationException(OrderValidationException.EmptyLinesMessage);
+        }
+
+        if (request.Lines.Any(l => l.Quantity <= 0))
+        {
+            throw new OrderValidationException(OrderValidationException.NonPositiveQuantityMessage);
         }
 
         _logger.LogInformation("Creating order for customer {CustomerId} with {LineCount} lines",
             request.CustomerId, request.Lines.Count);
 
         var customer = await _customers.GetByIdAsync(request.CustomerId)
-            ?? throw new InvalidOperationException($"Customer {request.CustomerId} not found.");
+            ?? throw OrderValidationException.CustomerNotFound(request.CustomerId);
 
         var order = new Order
         {
@@ -110,7 +115,7 @@ public class OrderService : IOrderService
         foreach (var lineRequest in request.Lines)
         {
             var product = await _products.GetByIdAsync(lineRequest.ProductId)
-                ?? throw new InvalidOperationException($"Product {lineRequest.ProductId} not found.");
+                ?? throw OrderValidationException.ProductNotFound(lineRequest.ProductId);
 
             order.Lines.Add(new OrderLine
             {

@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using Microsoft.EntityFrameworkCore;
 using OrderManager.API.Data;
 using OrderManager.API.Repositories;
@@ -7,6 +8,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
+
+builder.Services.AddProblemDetails(options =>
+    options.CustomizeProblemDetails = context =>
+        context.ProblemDetails.Extensions["traceId"] =
+            Activity.Current?.Id ?? context.HttpContext.TraceIdentifier);
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 builder.Services.AddDbContext<OrderManagerDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("OrderManager")
@@ -24,6 +31,8 @@ using (var scope = app.Services.CreateScope())
     var db = scope.ServiceProvider.GetRequiredService<OrderManagerDbContext>();
     db.Database.EnsureCreated();
 }
+
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {

@@ -51,11 +51,20 @@ public class OrdersController : ControllerBase
         if (request.Lines is null || request.Lines.Count == 0)
         {
             return Problem(
-                detail: "An order must contain at least one line.",
+                detail: OrderValidationException.EmptyLinesMessage,
                 statusCode: StatusCodes.Status400BadRequest);
         }
 
+        if (request.Lines.Any(l => l.Quantity <= 0))
+        {
+            return Problem(
+                detail: OrderValidationException.NonPositiveQuantityMessage,
+                statusCode: StatusCodes.Status400BadRequest);
+        }
+
+        // OrderValidationException and unexpected failures are translated by GlobalExceptionHandler.
         var created = await _orderService.CreateAsync(request);
+
         return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
     }
 }

@@ -49,31 +49,69 @@ public class OrderServiceTests
         using var db = CreateDb();
         var service = CreateService(db);
 
-        var ex = await Assert.ThrowsAsync<ArgumentException>(() =>
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
             service.CreateAsync(new CreateOrderDto(1, new List<CreateOrderLineDto>())));
 
-        Assert.StartsWith("An order must contain at least one line.", ex.Message);
+        Assert.Equal(OrderValidationException.EmptyLinesMessage, ex.Message);
         Assert.Empty(db.Orders);
     }
 
     [Fact]
-    public async Task CreateAsync_UnknownCustomer_Throws()
+    public async Task CreateAsync_WithPositiveQuantity_PersistsTheLineQuantity()
     {
         using var db = CreateDb();
         var service = CreateService(db);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            service.CreateAsync(new CreateOrderDto(999, new List<CreateOrderLineDto> { new(1, 1) })));
+        var dto = await service.CreateAsync(new CreateOrderDto(1, new List<CreateOrderLineDto>
+        {
+            new(1, 1),
+            new(2, 7)
+        }));
+
+        Assert.Equal(new[] { 1, 7 }, dto.Lines.Select(l => l.Quantity));
+        var stored = db.OrderLines.Where(l => l.OrderId == dto.Id).OrderBy(l => l.ProductId).ToList();
+        Assert.Equal(new[] { 1, 7 }, stored.Select(l => l.Quantity));
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public async Task CreateAsync_WithNonPositiveQuantity_ThrowsAndPersistsNothing(int quantity)
+    {
+        using var db = CreateDb();
+        var service = CreateService(db);
+
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
+            service.CreateAsync(new CreateOrderDto(1, new List<CreateOrderLineDto> { new(1, 2), new(2, quantity) })));
+
+        Assert.Equal(OrderValidationException.NonPositiveQuantityMessage, ex.Message);
+        Assert.Empty(db.Orders);
     }
 
     [Fact]
-    public async Task CreateAsync_UnknownProduct_Throws()
+    public async Task CreateAsync_UnknownCustomer_ThrowsValidationExceptionAndPersistsNothing()
     {
         using var db = CreateDb();
         var service = CreateService(db);
 
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
+            service.CreateAsync(new CreateOrderDto(999, new List<CreateOrderLineDto> { new(1, 1) })));
+
+        Assert.Equal("Customer 999 not found.", ex.Message);
+        Assert.Empty(db.Orders);
+    }
+
+    [Fact]
+    public async Task CreateAsync_UnknownProduct_ThrowsValidationExceptionAndPersistsNothing()
+    {
+        using var db = CreateDb();
+        var service = CreateService(db);
+
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
             service.CreateAsync(new CreateOrderDto(1, new List<CreateOrderLineDto> { new(999, 1) })));
+
+        Assert.Equal("Product 999 not found.", ex.Message);
+        Assert.Empty(db.Orders);
     }
 
     [Fact]
