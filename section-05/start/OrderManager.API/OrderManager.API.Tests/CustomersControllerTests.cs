@@ -30,7 +30,7 @@ public class CustomersControllerTests
     }
 
     private static OrderDto Order(int id, DateTime createdAt) =>
-        new(id, 1, "Acme", createdAt, new List<OrderLineDto>(), 0m);
+        new(id, 1, "Acme", createdAt, new List<OrderLineDto>(), 0m, null, 0m, 0m);
 
     [Fact]
     public async Task GetOrders_UnknownCustomer_ReturnsNotFound()

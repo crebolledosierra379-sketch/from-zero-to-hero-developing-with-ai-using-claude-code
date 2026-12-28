@@ -23,17 +23,20 @@ public class OrderService : IOrderService
     private readonly IOrderRepository _orders;
     private readonly IProductRepository _products;
     private readonly ICustomerRepository _customers;
+    private readonly IDiscountCodeRepository _discountCodes;
     private readonly ILogger<OrderService> _logger;
 
     public OrderService(
         IOrderRepository orders,
         IProductRepository products,
         ICustomerRepository customers,
+        IDiscountCodeRepository discountCodes,
         ILogger<OrderService> logger)
     {
         _orders = orders;
         _products = products;
         _customers = customers;
+        _discountCodes = discountCodes;
         _logger = logger;
     }
 
@@ -104,11 +107,16 @@ public class OrderService : IOrderService
         var customer = await _customers.GetByIdAsync(request.CustomerId)
             ?? throw OrderValidationException.CustomerNotFound(request.CustomerId);
 
+        var now = DateTime.UtcNow;
+        var discount = await ResolveDiscountAsync(request.DiscountCode, now);
+
         var order = new Order
         {
             CustomerId = customer.Id,
-            CreatedAt = DateTime.UtcNow,
-            Lines = new List<OrderLine>()
+            CreatedAt = now,
+            Lines = new List<OrderLine>(),
+            AppliedDiscountCode = discount?.Code,
+            DiscountPercentage = discount?.Percentage ?? 0m
         };
 
         // BUG: OrderLine.UnitPrice is never set, so totals come out as 0.
@@ -133,6 +141,29 @@ public class OrderService : IOrderService
         return Map(saved);
     }
 
+    /// <summary>Returns null when no code was supplied; throws <see cref="OrderValidationException"/> when it can't be applied.</summary>
+    private async Task<DiscountCode?> ResolveDiscountAsync(string? rawCode, DateTime utcNow)
+    {
+        var code = rawCode?.Trim().ToUpperInvariant();
+        if (string.IsNullOrEmpty(code)) return null;
+
+        var discount = await _discountCodes.GetByCodeAsync(code)
+            ?? throw new OrderValidationException(OrderValidationException.UnknownDiscountMessage);
+
+        if (!discount.IsActive)
+            throw new OrderValidationException(OrderValidationException.InactiveDiscountMessage);
+
+        if (!discount.IsAvailableAt(utcNow))
+            throw new OrderValidationException(OrderValidationException.ExpiredDiscountMessage);
+
+        // A stored percentage outside 0-100 is corrupt data, not a caller mistake: surface it as a 500.
+        if (discount.Percentage < 0m || discount.Percentage > 100m)
+            throw new InvalidOperationException(
+                $"Discount code {discount.Code} has an invalid percentage ({discount.Percentage}).");
+
+        return discount;
+    }
+
     private static OrderDto Map(Order order)
     {
         var lines = order.Lines.Select(l => new OrderLineDto(
@@ -143,13 +174,20 @@ public class OrderService : IOrderService
             l.UnitPrice * l.Quantity
         )).ToList();
 
+        var subtotal = lines.Sum(l => l.LineTotal);
+        var discountAmount = Math.Round(
+            subtotal * order.DiscountPercentage / 100m, 2, MidpointRounding.AwayFromZero);
+
         return new OrderDto(
             order.Id,
             order.CustomerId,
             order.Customer?.Name ?? string.Empty,
             order.CreatedAt,
             lines,
-            lines.Sum(l => l.LineTotal)
+            subtotal,
+            order.AppliedDiscountCode,
+            order.DiscountPercentage,
+            subtotal - discountAmount
         );
     }
 }

@@ -37,7 +37,7 @@ public class OrdersControllerTests
         {
             CreateCalled = true;
             return Task.FromResult(new OrderDto(1, request.CustomerId, "Acme", DateTime.UtcNow,
-                new List<OrderLineDto>(), 0m));
+                new List<OrderLineDto>(), 0m, null, 0m, 0m));
         }
     }
 

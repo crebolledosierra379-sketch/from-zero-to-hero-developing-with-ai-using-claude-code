@@ -25,7 +25,7 @@ public class OrderServiceTests
     }
 
     private static OrderService CreateService(OrderManagerDbContext db) =>
-        new(new OrderRepository(db), new ProductRepository(db), new CustomerRepository(db), NullLogger<OrderService>.Instance);
+        new(new OrderRepository(db), new ProductRepository(db), new CustomerRepository(db), new DiscountCodeRepository(db), NullLogger<OrderService>.Instance);
 
     [Fact]
     public async Task CreateAsync_WithValidRequest_ReturnsOrderWithId()
@@ -111,6 +111,107 @@ public class OrderServiceTests
             service.CreateAsync(new CreateOrderDto(1, new List<CreateOrderLineDto> { new(999, 1) })));
 
         Assert.Equal("Product 999 not found.", ex.Message);
+        Assert.Empty(db.Orders);
+    }
+
+    private static CreateOrderDto OrderWithCode(string? code) =>
+        new(1, new List<CreateOrderLineDto> { new(1, 1) }, code);
+
+    [Fact]
+    public async Task CreateAsync_WithPaddedLowercaseDiscountCode_NormalizesAndStoresSnapshot()
+    {
+        using var db = CreateDb();
+        db.DiscountCodes.Add(new DiscountCode { Id = 1, Code = "SAVE10", Percentage = 10m, IsActive = true });
+        db.SaveChanges();
+        var service = CreateService(db);
+
+        var dto = await service.CreateAsync(OrderWithCode("  save10 "));
+
+        Assert.Equal("SAVE10", dto.AppliedDiscountCode);
+        Assert.Equal(10m, dto.DiscountPercentage);
+        var stored = db.Orders.Single(o => o.Id == dto.Id);
+        Assert.Equal("SAVE10", stored.AppliedDiscountCode);
+        Assert.Equal(10m, stored.DiscountPercentage);
+    }
+
+    [Fact]
+    public async Task CreateAsync_WithoutDiscountCode_StoresNoDiscountSnapshot()
+    {
+        using var db = CreateDb();
+        var service = CreateService(db);
+
+        var dto = await service.CreateAsync(OrderWithCode(null));
+
+        Assert.Null(dto.AppliedDiscountCode);
+        Assert.Equal(0m, dto.DiscountPercentage);
+        var stored = db.Orders.Single(o => o.Id == dto.Id);
+        Assert.Null(stored.AppliedDiscountCode);
+        Assert.Equal(0m, stored.DiscountPercentage);
+    }
+
+    [Fact]
+    public async Task CreateAsync_UnknownDiscountCode_ThrowsAndPersistsNothing()
+    {
+        using var db = CreateDb();
+        var service = CreateService(db);
+
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
+            service.CreateAsync(OrderWithCode("NOPE")));
+
+        Assert.Equal(OrderValidationException.UnknownDiscountMessage, ex.Message);
+        Assert.Empty(db.Orders);
+    }
+
+    [Theory]
+    [InlineData(-5)]
+    [InlineData(150)]
+    public async Task CreateAsync_DiscountWithCorruptPercentage_ThrowsUnexpectedErrorAndPersistsNothing(int percentage)
+    {
+        using var db = CreateDb();
+        db.DiscountCodes.Add(new DiscountCode { Id = 1, Code = "BROKEN", Percentage = percentage, IsActive = true });
+        db.SaveChanges();
+        var service = CreateService(db);
+
+        await Assert.ThrowsAsync<InvalidOperationException>(() =>
+            service.CreateAsync(OrderWithCode("BROKEN")));
+
+        Assert.Empty(db.Orders);
+    }
+
+    [Fact]
+    public async Task CreateAsync_InactiveDiscountCode_ThrowsAndPersistsNothing()
+    {
+        using var db = CreateDb();
+        db.DiscountCodes.Add(new DiscountCode { Id = 1, Code = "PAUSED30", Percentage = 30m, IsActive = false });
+        db.SaveChanges();
+        var service = CreateService(db);
+
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
+            service.CreateAsync(OrderWithCode("PAUSED30")));
+
+        Assert.Equal(OrderValidationException.InactiveDiscountMessage, ex.Message);
+        Assert.Empty(db.Orders);
+    }
+
+    [Fact]
+    public async Task CreateAsync_ExpiredDiscountCode_ThrowsAndPersistsNothing()
+    {
+        using var db = CreateDb();
+        db.DiscountCodes.Add(new DiscountCode
+        {
+            Id = 1,
+            Code = "EXPIRED50",
+            Percentage = 50m,
+            IsActive = true,
+            ExpiresAt = new DateTime(2020, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+        });
+        db.SaveChanges();
+        var service = CreateService(db);
+
+        var ex = await Assert.ThrowsAsync<OrderValidationException>(() =>
+            service.CreateAsync(OrderWithCode("EXPIRED50")));
+
+        Assert.Equal(OrderValidationException.ExpiredDiscountMessage, ex.Message);
         Assert.Empty(db.Orders);
     }
 
