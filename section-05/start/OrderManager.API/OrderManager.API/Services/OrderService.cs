@@ -43,17 +43,7 @@ public class OrderService : IOrderService
     public async Task<List<OrderDto>> GetAllAsync()
     {
         var orders = await _orders.GetAllAsync();
-        var result = new List<OrderDto>();
-
-        foreach (var order in orders)
-        {
-            // N+1: re-fetching by id to get customer + lines.
-            var full = await _orders.GetByIdAsync(order.Id);
-            if (full is null) continue;
-            result.Add(Map(full));
-        }
-
-        return result;
+        return orders.Select(Map).ToList();
     }
 
     public async Task<PagedResult<OrderDto>> GetPagedAsync(int page, int pageSize)
